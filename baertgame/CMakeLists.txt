@@ -24,6 +24,10 @@ add_library(BaertGame STATIC
         #todo : add input headers and source when class are implement
 )
 
+if (NOT MSVC)
+    target_compile_options(BaertGame PUBLIC -flax-vector-conversions)
+endif ()
+
 
 target_precompile_headers(BaertGame PUBLIC
         pch.hpp
@@ -87,16 +91,6 @@ CPMAddPackage(
         DOWNLOAD_ONLY YES
         PATCH_COMMAND ${CMAKE_COMMAND} -DFILE=include/hlsl++/platforms/neon.h -P "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake"
 )
-
-if (NOT TARGET hlslpp::hlslpp)
-    add_library(hlslpp INTERFACE)
-    add_library(hlslpp::hlslpp ALIAS hlslpp)
-    target_include_directories(hlslpp SYSTEM INTERFACE ${hlslpp_SOURCE_DIR}/include)
-    target_compile_options(hlslpp INTERFACE
-            $<$<COMPILE_LANG_AND_ID:C,GNU,Clang,AppleClang>:-flax-vector-conversions>
-            $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-flax-vector-conversions>
-    )
-endif ()
 
 
 CPMAddPackage(
