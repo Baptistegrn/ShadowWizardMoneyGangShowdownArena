@@ -20,6 +20,7 @@ add_library(BaertGame STATIC
         #todo : add input headers and source when class are implement
 )
 
+
 target_precompile_headers(BaertGame PUBLIC
         pch.hpp
 )
@@ -54,7 +55,15 @@ if (hlslpp_ADDED AND NOT TARGET hlslpp::hlslpp)
     add_library(hlslpp INTERFACE)
     add_library(hlslpp::hlslpp ALIAS hlslpp)
     target_include_directories(hlslpp SYSTEM INTERFACE ${hlslpp_SOURCE_DIR}/include)
+    #build failed without this flags on arm platforms
+    if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64|ARM64")
+        target_compile_options(hlslpp INTERFACE
+                $<$<COMPILE_LANG_AND_ID:C,GNU,Clang>:-flax-vector-conversions>
+                $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang>:-flax-vector-conversions>
+        )
+    endif ()
 endif ()
+
 
 CPMAddPackage(
         NAME SDL3
