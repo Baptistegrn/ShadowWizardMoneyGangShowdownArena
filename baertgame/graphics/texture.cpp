@@ -6,10 +6,10 @@
 namespace baert
 {
 
-Texture::Texture(Window &win, const std::string &path) : renderer(win.GetRenderer())
+Texture::Texture(Renderer *renderer, const std::string &path) : renderer(renderer)
 
 {
-    tex = IMG_LoadTexture(renderer, path.c_str());
+    tex = IMG_LoadTexture(renderer->GetRenderer(), path.c_str());
     // Charge l'image et crée la texture GPU en un seul appel
     if (!tex)
         throw std::runtime_error("IMG_LoadTexture (" + path + "): " + SDL_GetError());
@@ -58,7 +58,7 @@ void Texture::Draw(float2 pos) const
 void Texture::Draw(float4 rect) const
 {
     auto dst = SDL_FRect{rect.x, rect.y, rect.z, rect.w};
-    SDL_RenderTexture(renderer, tex, nullptr, &dst);
+    SDL_RenderTexture(renderer->GetRenderer(), tex, nullptr, &dst);
     // source nullptr = toute l'image, dst = où et à quelle taille
 }
 
@@ -66,7 +66,7 @@ void Texture::DrawRegion(float4 src, float4 rect) const
 {
     auto dst = SDL_FRect{rect.x, rect.y, rect.z, rect.w};
     auto src_sdl = SDL_FRect{src.x, src.y, src.z, src.w};
-    SDL_RenderTexture(renderer, tex, &src_sdl, &dst);
+    SDL_RenderTexture(renderer->GetRenderer(), tex, &src_sdl, &dst);
     // Seul le morceau "src" est dessiné
 }
 

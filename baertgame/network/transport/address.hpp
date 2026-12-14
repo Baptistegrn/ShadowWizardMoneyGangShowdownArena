@@ -1,7 +1,6 @@
 #pragma once
 #include "baertgame/common.hpp"
 
-#include <cstdint>
 #include <compare>
 
 namespace baert

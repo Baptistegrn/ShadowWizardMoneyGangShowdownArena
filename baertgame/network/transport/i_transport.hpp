@@ -3,7 +3,6 @@
 #include "packet.hpp"
 #include "baertgame/common.hpp"
 
-#include <cstdint>
 #include <span>
 namespace baert
 {

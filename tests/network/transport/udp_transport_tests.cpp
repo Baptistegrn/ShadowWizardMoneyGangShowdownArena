@@ -61,7 +61,6 @@ TEST_CASE("Sending a large payload fails", "[network][transport][udp]")
 
 TEST_CASE("Oversized incoming datagram from the wire is dropped", "[network][transport][udp]")
 {
-    using udp = boost::asio::ip::udp;
     auto &io = TestContext();
 
     auto receiver = AsioUdpTransport(io, 47011);

@@ -17,6 +17,10 @@ add_library(BaertGame STATIC
         dev/engine_loggers.cpp
         dev/engine_loggers.hpp
         input/input_types.h
+        graphics/renderer.cpp
+        graphics/renderer.hpp
+        utils/sdl/sdl_exception.cpp
+        utils/sdl/sdl_exception.hpp
         #todo : add input headers and source when class are implement
 )
 

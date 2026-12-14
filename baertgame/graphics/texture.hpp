@@ -1,6 +1,6 @@
 #pragma once
 
-#include "baertgame/platform/window.hpp"
+#include "renderer.hpp"
 
 #include <hlsl++.h>
 #include <SDL3/SDL.h>
@@ -13,7 +13,7 @@ using namespace hlslpp;
 class Texture
 {
   public:
-    Texture(Window &win, const std::string &path);
+    Texture(Renderer *renderer, const std::string &path);
     ~Texture();
 
     Texture(const Texture &) = delete;
@@ -37,7 +37,7 @@ class Texture
     float GetHeight() const;
 
   private:
-    SDL_Renderer *renderer = nullptr;
+    Renderer* renderer = nullptr;
     SDL_Texture *tex = nullptr;
     float width = 0;
     float height = 0;
