@@ -24,10 +24,6 @@ add_library(BaertGame STATIC
         #todo : add input headers and source when class are implement
 )
 
-if (NOT MSVC)
-    target_compile_options(BaertGame PUBLIC -flax-vector-conversions)
-endif ()
-
 target_precompile_headers(BaertGame PUBLIC
         pch.hpp
 )
@@ -70,31 +66,21 @@ CPMAddPackage(
         "${DATACHANNEL_TLS_OPT}"
 )
 
-#bug in neon.h file
-file(WRITE "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake" [=[
-file(READ "${FILE}" content)
-string(REPLACE "vget_low_f32(x), vget_high_f32(x)" "vreinterpret_u8_f32(vget_low_f32(x)), vreinterpret_u8_f32(vget_high_f32(x))" content "${content}")
-string(REPLACE "vget_low_f32(y), vget_high_f32(y)" "vreinterpret_u8_f32(vget_low_f32(y)), vreinterpret_u8_f32(vget_high_f32(y))" content "${content}")
-string(REPLACE "vget_low_s32(x), vget_high_s32(x)" "vreinterpret_u8_s32(vget_low_s32(x)), vreinterpret_u8_s32(vget_high_s32(x))" content "${content}")
-string(REPLACE "vget_low_s32(y), vget_high_s32(y)" "vreinterpret_u8_s32(vget_low_s32(y)), vreinterpret_u8_s32(vget_high_s32(y))" content "${content}")
-string(REPLACE "vget_low_u32(x), vget_high_u32(x)" "vreinterpret_u8_u32(vget_low_u32(x)), vreinterpret_u8_u32(vget_high_u32(x))" content "${content}")
-string(REPLACE "vget_low_u32(y), vget_high_u32(y)" "vreinterpret_u8_u32(vget_low_u32(y)), vreinterpret_u8_u32(vget_high_u32(y))" content "${content}")
-file(WRITE "${FILE}" "${content}")
-]=])
-
 CPMAddPackage(
         NAME hlslpp
         GITHUB_REPOSITORY redorav/hlslpp
         GIT_TAG 3.9
         GIT_SHALLOW TRUE
         DOWNLOAD_ONLY YES
-        PATCH_COMMAND ${CMAKE_COMMAND} -DFILE=include/hlsl++/platforms/neon.h -P "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake"
 )
 
 if (NOT TARGET hlslpp::hlslpp)
     add_library(hlslpp INTERFACE)
     add_library(hlslpp::hlslpp ALIAS hlslpp)
     target_include_directories(hlslpp SYSTEM INTERFACE ${hlslpp_SOURCE_DIR}/include)
+    if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64|ARM64" OR APPLE)
+        target_compile_definitions(hlslpp INTERFACE HLSLPP_SCALAR)
+    endif ()
 endif ()
 
 CPMAddPackage(
