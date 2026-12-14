@@ -8,12 +8,12 @@ AsioUdpTransport::AsioUdpTransport(boost::asio::io_context &io, uint16_t port)
     socket.non_blocking(true);
 }
 
-size_t AsioUdpTransport::MaxPayload() const
+uintsize AsioUdpTransport::MaxPayload() const
 {
     return 1400; // a bit below ethernet MTU
 }
 
-void AsioUdpTransport::Send(Address to, span<const uint8_t> data)
+void AsioUdpTransport::Send(Address to, span<const uint8> data)
 {
     if (data.size() > MaxPayload())
         return; // todo log

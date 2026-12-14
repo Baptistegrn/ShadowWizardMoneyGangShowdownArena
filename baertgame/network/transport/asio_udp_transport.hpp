@@ -15,8 +15,8 @@ class AsioUdpTransport : public ITransport
 public:
     AsioUdpTransport(boost::asio::io_context& io, uint16_t port = 0);
 
-    size_t MaxPayload() const override;
-    void Send(Address to, span<const uint8_t> data) override;
+  uintsize MaxPayload() const override;
+    void Send(Address to, span<const uint8> data) override;
     bool Receive(Packet &out) override;
 };
 } // namespace baert

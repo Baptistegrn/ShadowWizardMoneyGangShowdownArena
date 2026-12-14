@@ -32,8 +32,8 @@ class FakeTransport : public ITransport
 public:
     FakeTransport(FakeNetwork network, Address self, size_t max_payload = 1200);
 
-    void Send(Address to, span<const uint8_t> data) override;
+    void Send(Address to, span<const uint8> data) override;
     bool Receive(Packet &out) override;
-    size_t MaxPayload() const override;
+    uintsize MaxPayload() const override;
 };
 } // namespace baert
