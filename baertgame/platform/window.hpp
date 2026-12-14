@@ -17,8 +17,8 @@ class Window
     void PollEvents();
     void Clear(Uint8 r = 0, Uint8 g = 0, Uint8 b = 0, Uint8 a = 255);
     void Present();
-    Window(const Window&) = delete;
-    Window& operator=(const Window&) = delete;
+    Window(const Window &) = delete;
+    Window &operator=(const Window &) = delete;
 
     bool IsOpen() const;
     SDL_Renderer *GetRenderer() const;

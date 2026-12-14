@@ -26,4 +26,4 @@ struct AddressHash
 {
     uintsize operator()(Address address) const noexcept;
 };
-}
+} // namespace baert

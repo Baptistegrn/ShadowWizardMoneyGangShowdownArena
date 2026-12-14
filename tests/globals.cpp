@@ -2,7 +2,7 @@
 
 #include "baertgame/dev/engine_loggers.hpp"
 
-boost::asio::io_context& TestContext()
+boost::asio::io_context &TestContext()
 {
     static boost::asio::io_context ioc;
     return ioc;

@@ -37,4 +37,4 @@ quill::Logger *NewLogger(string_view name, quill::LogLevel log_level, LogDestina
 
     return logger;
 }
-}
+} // namespace baert

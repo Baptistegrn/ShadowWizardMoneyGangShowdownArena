@@ -30,4 +30,4 @@ constexpr LogDestination DefaultLogDestination()
     return LogDestination::File;
 #endif
 }
-}
+} // namespace baert
