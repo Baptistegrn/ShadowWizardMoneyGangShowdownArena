@@ -1,0 +1,70 @@
+name: Build iOS
+
+#TODO : call it on correct event
+on:
+  workflow_call:
+
+jobs:
+  build-ios:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64]
+
+    runs-on: macos-15
+    name: "ios-${{ matrix.arch }} / release"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache CMake dependencies
+        uses: actions/cache@v4
+        with:
+          path: .cmake-cache/cpm
+          key: cpm-${{ runner.os }}
+          restore-keys: |
+            cpm-
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.2'
+
+      - name: Verify Xcode
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Configure
+        env:
+          CPM_SOURCE_CACHE: ${{ github.workspace }}/.cmake-cache/cpm
+        run: >
+          cmake -S . -B build
+          -G Xcode
+          -DCMAKE_SYSTEM_NAME=iOS
+          -DCMAKE_SYSTEM_PROCESSOR=${{ matrix.arch }}
+          -DCMAKE_OSX_SYSROOT=iphoneos
+          -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }}
+          -DCMAKE_OSX_DEPLOYMENT_TARGET=17.5
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_CONFIGURATION_TYPES=Release
+          -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO
+          -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_REQUIRED=NO
+          -DBOOST_CONTEXT_ARCHITECTURE=arm64 -DBOOST_CONTEXT_ABI=aapcs
+          -DMI_OSX_INTERPOSE=OFF
+
+      - name: Build
+        run: cmake --build build --config Release --target ShadowWizardMoneyGangShowdown -- -jobs $(sysctl -n hw.ncpu)
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        #TODO : maybe use a path configured by cmake ?
+        with:
+          name: ShadowWizardMoneyGangShowdown-ios-${{ matrix.arch }}
+          path: |
+            build/game/
+            !build/game/**/CMakeFiles/**
+            !build/game/**/*.cmake
+            !build/game/**/Makefile
+          if-no-files-found: error
