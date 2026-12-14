@@ -1,7 +1,5 @@
 add_library(BaertGame STATIC
-        dummy.cpp
-        dummy.hpp
-        mimalloc_new_delete.cpp
+        common.hpp
         network/transport/i_transport.hpp
         network/transport/packet.hpp
         network/transport/asio_udp_transport.cpp
@@ -11,6 +9,10 @@ add_library(BaertGame STATIC
         network/transport/fake_transport.hpp
         network/transport/web_rtc_transport.cpp
         network/transport/web_rtc_transport.hpp
+)
+
+target_precompile_headers(BaertGame PUBLIC
+        pch.hpp
 )
 
 target_include_directories(BaertGame PUBLIC
