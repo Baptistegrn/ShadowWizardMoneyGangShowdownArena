@@ -9,6 +9,8 @@ add_library(BaertGame STATIC
         network/transport/address.hpp
         network/transport/fake_transport.cpp
         network/transport/fake_transport.hpp
+        network/transport/web_rtc_transport.cpp
+        network/transport/web_rtc_transport.hpp
 )
 
 target_include_directories(BaertGame PUBLIC
@@ -17,24 +19,14 @@ target_include_directories(BaertGame PUBLIC
 
 #auto static
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
-#
-#CPMAddPackage(
-#        NAME             diligentcore
-#        GITHUB_REPOSITORY DiligentGraphics/DiligentCore
-#        GIT_TAG          API256021          # must be a tag or branch name for a shallow clone
-#        GIT_SHALLOW      TRUE            # --depth 1
-#        GIT_PROGRESS     TRUE            # optional, shows clone progress
-#)
-#
-#target_include_directories(BaertGame PUBLIC
-#        ${diligentcore_SOURCE_DIR}
-#        ${diligenttools_SOURCE_DIR}
-#        ${diligentfx_SOURCE_DIR}
-#)
-#
-#target_compile_definitions(BaertGame PUBLIC
-#        UNICODE
-#)
+
+CPMAddPackage(
+        NAME libdatachannel
+        GITHUB_REPOSITORY paullouisageneau/libdatachannel
+        GIT_TAG v0.25.0
+        GIT_SHALLOW TRUE
+        GIT_PROGRESS TRUE
+)
 
 CPMAddPackage(
         NAME hlslpp
