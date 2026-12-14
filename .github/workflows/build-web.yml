@@ -39,12 +39,8 @@ jobs:
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
-        #TODO : maybe use a path configured by cmake ?
         with:
           name: ShadowWizardMoneyGangShowdown-wasm
           path: |
-            build/game/
-            !build/game/**/CMakeFiles/**
-            !build/game/**/*.cmake
-            !build/game/**/Makefile
+            build/out
           if-no-files-found: error
