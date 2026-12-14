@@ -89,5 +89,5 @@ jobs:
         with:
           name: ShadowWizardMoneyGangShowdown-${{ matrix.platform }}
           path: |
-              buid/out
+              build/out
           if-no-files-found: error

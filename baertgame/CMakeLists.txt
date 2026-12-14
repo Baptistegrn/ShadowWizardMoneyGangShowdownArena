@@ -36,6 +36,24 @@ target_include_directories(BaertGame PUBLIC
 #auto static
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 
+#openssl arent on ios use MedTLS backend for libdatachannel
+if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    CPMAddPackage(
+            NAME MbedTLS
+            GITHUB_REPOSITORY Mbed-TLS/mbedtls
+            GIT_TAG v3.6.3
+            GIT_SHALLOW TRUE
+            OPTIONS
+            "ENABLE_TESTING OFF"
+            "ENABLE_PROGRAMS OFF"
+            "USE_STATIC_MBEDTLS_LIBRARY ON"
+            "USE_SHARED_MBEDTLS_LIBRARY OFF"
+    )
+    set(DATACHANNEL_TLS_OPT "USE_MBEDTLS ON")
+else()
+    set(DATACHANNEL_TLS_OPT "USE_MBEDTLS OFF")
+endif()
+
 CPMAddPackage(
         NAME libdatachannel
         GITHUB_REPOSITORY paullouisageneau/libdatachannel
@@ -43,9 +61,10 @@ CPMAddPackage(
         GIT_SHALLOW TRUE
         GIT_PROGRESS TRUE
         OPTIONS
-            "NO_TESTS ON"
-            "NO_EXAMPLES ON"
-            "NO_MEDIA ON"
+        "NO_TESTS ON"
+        "NO_EXAMPLES ON"
+        "NO_MEDIA ON"
+        "${DATACHANNEL_TLS_OPT}"
 )
 
 CPMAddPackage(
@@ -55,11 +74,30 @@ CPMAddPackage(
         DOWNLOAD_ONLY YES
 )
 
+#bug in neon.h file
+file(WRITE "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake" [=[
+file(READ "${FILE}" content)
+string(REPLACE "vget_low_f32(x), vget_high_f32(x)" "vreinterpret_u8_f32(vget_low_f32(x)), vreinterpret_u8_f32(vget_high_f32(x))" content "${content}")
+string(REPLACE "vget_low_f32(y), vget_high_f32(y)" "vreinterpret_u8_f32(vget_low_f32(y)), vreinterpret_u8_f32(vget_high_f32(y))" content "${content}")
+string(REPLACE "vget_low_s32(x), vget_high_s32(x)" "vreinterpret_u8_s32(vget_low_s32(x)), vreinterpret_u8_s32(vget_high_s32(x))" content "${content}")
+string(REPLACE "vget_low_s32(y), vget_high_s32(y)" "vreinterpret_u8_s32(vget_low_s32(y)), vreinterpret_u8_s32(vget_high_s32(y))" content "${content}")
+string(REPLACE "vget_low_u32(x), vget_high_u32(x)" "vreinterpret_u8_u32(vget_low_u32(x)), vreinterpret_u8_u32(vget_high_u32(x))" content "${content}")
+string(REPLACE "vget_low_u32(y), vget_high_u32(y)" "vreinterpret_u8_u32(vget_low_u32(y)), vreinterpret_u8_u32(vget_high_u32(y))" content "${content}")
+file(WRITE "${FILE}" "${content}")
+]=])
+
+CPMAddPackage(
+        NAME hlslpp
+        VERSION 3.9.1
+        URL https://github.com/redorav/hlslpp/archive/refs/tags/3.9.tar.gz
+        DOWNLOAD_ONLY YES
+        PATCH_COMMAND ${CMAKE_COMMAND} -DFILE=include/hlsl++/platforms/neon.h -P "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake"
+)
+
 if (hlslpp_ADDED AND NOT TARGET hlslpp::hlslpp)
     add_library(hlslpp INTERFACE)
     add_library(hlslpp::hlslpp ALIAS hlslpp)
     target_include_directories(hlslpp SYSTEM INTERFACE ${hlslpp_SOURCE_DIR}/include)
-
     target_compile_options(hlslpp INTERFACE
             $<$<COMPILE_LANG_AND_ID:C,GNU,Clang,AppleClang>:-flax-vector-conversions>
             $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-flax-vector-conversions>
