@@ -10,6 +10,10 @@ add_library(BaertGame STATIC
         network/transport/fake_transport.hpp
         platform/window.cpp
         platform/window.hpp
+        dev/logging.cpp
+        dev/logging.hpp
+        dev/engine_loggers.cpp
+        dev/engine_loggers.hpp
 )
 
 target_precompile_headers(BaertGame PUBLIC
