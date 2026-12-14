@@ -18,6 +18,6 @@ Fonctionnalités secondaires:
 - C++ car c'est le futur
 - CMake pour compiler car c'est le plus fiable
 - UDP pour le vrai transport car c'est ce qui se fait
-- Architecture jsp negre
+- Architecture jsp
 
 # Cahier des charges
