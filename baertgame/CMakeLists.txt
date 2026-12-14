@@ -1,6 +1,5 @@
 add_library(BaertGame STATIC
-        dummy.cpp
-        dummy.hpp
+        common.hpp
         mimalloc_new_delete.cpp
         network/transport/i_transport.hpp
         network/transport/packet.hpp
