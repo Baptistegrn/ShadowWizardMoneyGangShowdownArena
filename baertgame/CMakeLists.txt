@@ -10,6 +10,8 @@ add_library(BaertGame STATIC
         network/transport/fake_transport.hpp
         platform/window.cpp
         platform/window.hpp
+        graphics/texture.cpp
+        graphics/texture.hpp
         dev/logging.cpp
         dev/logging.hpp
         dev/engine_loggers.cpp
