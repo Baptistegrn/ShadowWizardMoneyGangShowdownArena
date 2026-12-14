@@ -34,6 +34,14 @@ set(FETCHCONTENT_QUIET OFF)
 include(cmake/CPM.cmake)
 include(CTest)
 
+# every game binarys are in /out to avoid differents paths on differents platforms
+set(GAME_OUT_DIR "${CMAKE_BINARY_DIR}/out")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${GAME_OUT_DIR}")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${GAME_OUT_DIR}")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG "${GAME_OUT_DIR}")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${GAME_OUT_DIR}")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${GAME_OUT_DIR}")
+
 add_subdirectory(baertgame)
 add_subdirectory(cooker)
 

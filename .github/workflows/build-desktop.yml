@@ -90,8 +90,5 @@ jobs:
           #TODO : maybe use a path configured by cmake ?
           name: ShadowWizardMoneyGangShowdown-${{ matrix.platform }}
           path: |
-            build/game/
-            !build/game/**/CMakeFiles/**
-            !build/game/**/*.cmake
-            !build/game/**/Makefile
+              buid/out
           if-no-files-found: error
