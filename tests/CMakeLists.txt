@@ -12,6 +12,7 @@ add_executable(tests
         globals.hpp
         network/transport/udp_transport_tests.cpp
         main.cpp
+        network/application/connection_tests.cpp
 )
 
 target_link_libraries(tests PRIVATE
