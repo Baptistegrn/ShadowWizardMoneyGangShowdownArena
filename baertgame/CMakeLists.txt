@@ -67,13 +67,6 @@ CPMAddPackage(
         "${DATACHANNEL_TLS_OPT}"
 )
 
-CPMAddPackage(
-        NAME hlslpp
-        VERSION 3.9
-        URL https://github.com/redorav/hlslpp/archive/refs/tags/3.9.tar.gz
-        DOWNLOAD_ONLY YES
-)
-
 #bug in neon.h file
 file(WRITE "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake" [=[
 file(READ "${FILE}" content)
@@ -95,7 +88,7 @@ CPMAddPackage(
         PATCH_COMMAND ${CMAKE_COMMAND} -DFILE=include/hlsl++/platforms/neon.h -P "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake"
 )
 
-if (hlslpp_ADDED AND NOT TARGET hlslpp::hlslpp)
+if (NOT TARGET hlslpp::hlslpp)
     add_library(hlslpp INTERFACE)
     add_library(hlslpp::hlslpp ALIAS hlslpp)
     target_include_directories(hlslpp SYSTEM INTERFACE ${hlslpp_SOURCE_DIR}/include)
