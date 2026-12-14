@@ -11,8 +11,8 @@ add_library(BaertGame STATIC
         network/transport/fake_transport.hpp
         platform/window.cpp
         platform/window.hpp
-        graphism/texture.cpp
-        graphism/texture.hpp
+        graphics/texture.cpp
+        graphics/texture.hpp
 )
 
 target_include_directories(BaertGame PUBLIC

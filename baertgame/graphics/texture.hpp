@@ -2,11 +2,14 @@
 
 #include "baertgame/platform/window.hpp"
 
+#include <hlsl++.h>
 #include <SDL3/SDL.h>
 #include <string>
 
 namespace baert
 {
+using namespace hlslpp;
+
 class Texture
 {
 public:
@@ -21,17 +24,23 @@ public:
     Texture& operator=(Texture&& other) noexcept;
     // Déplacement autorisé : on vole les ressources de l'autre objet
 
-    void Draw(float x, float y) const;
-    void Draw(float x, float y, float w, float h) const;
-    void DrawRegion(const SDL_FRect& src, float x, float y, float w, float h) const;
+    /// draw texture at point pos.x and pos.y with original size
+    void Draw(float2 pos) const;
+
+    /// draw texture at rect.x rect.y with width rect.z and rect.w
+    void Draw(float4 rect) const;
+
+    /// draw texture region src at point rect.x and rect.y with width rect.z and rect.w
+    void DrawRegion(float4 src, float4 rect) const;
+
     void SetAlpha(Uint8 alpha);
 
-    float GetWidth() const { return width; }
-    float GetHeight() const { return height; }
+    float GetWidth() const;
+    float GetHeight() const;
 
-private:
+  private:
     SDL_Renderer* renderer = nullptr;  // Appartient à window, on ne le détruit pas
-    SDL_Texture*  tex      = nullptr;  // Appartient à nous, on la détruit
+    SDL_Texture*  tex = nullptr;  // Appartient à nous, on la détruit
     float width  = 0;
     float height = 0;
 };
