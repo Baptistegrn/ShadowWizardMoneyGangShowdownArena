@@ -7,6 +7,8 @@ add_library(BaertGame STATIC
         network/transport/address.hpp
         network/transport/fake_transport.cpp
         network/transport/fake_transport.hpp
+        platform/window.cpp
+        platform/window.hpp
 )
 
 target_precompile_headers(BaertGame PUBLIC
