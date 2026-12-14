@@ -1,5 +1,5 @@
 #include "web_rtc_transport.hpp"
-
+#include "baertgame/dev/engine_loggers.hpp"
 #include <rtc/rtc.hpp>
 
 namespace baert
@@ -36,11 +36,17 @@ struct WebRtcTransport::State : public enable_shared_from_this<State>
     {
         auto peer = Get(address);
         if (!peer.websocket || !peer.websocket->isOpen() || !peer.peer_connection || peer.peer_connection->gatheringState() != rtc::PeerConnection::GatheringState::Complete)
-            return; // todo log
+        {
+            LOG_ERROR(network_logger, "Tried to send SDP to an invalid peer");
+            return;
+        }
 
         auto desc = peer.peer_connection->localDescription();
         if (!desc)
-            return; // todo log
+        {
+            LOG_ERROR(network_logger, "Peer we wanted to send SDP too existed but had an invalid peer_connection");
+            return;
+        }
 
         {
             auto lock = lock_guard(mutex);
@@ -115,9 +121,9 @@ struct WebRtcTransport::State : public enable_shared_from_this<State>
                     pc->setRemoteDescription(rtc::Description(*sdp, "offer"));
                 }
             }
-            catch (const std::exception &)
+            catch (const std::exception & e)
             {
-                // todo log, bad input
+                LOG_ERROR(network_logger, "Bad input when setting remote description: {}", e.what());
             }
         });
 
@@ -184,7 +190,10 @@ uintsize WebRtcTransport::MaxPayload() const
 void WebRtcTransport::Send(Address to, span<const uint8> data)
 {
     if (data.size() > MaxPayload())
-        return; // todo log
+    {
+        LOG_ERROR(network_logger, "Tried to send data larger than max payload");
+        return;
+    }
 
     auto peer = state->Get(to);
     if (peer.peer_connection && (peer.peer_connection->state() == rtc::PeerConnection::State::Failed ||
@@ -203,7 +212,10 @@ void WebRtcTransport::Send(Address to, span<const uint8> data)
     }
 
     if (!peer.data_channel || !peer.data_channel->isOpen())
-        return; // todo log
+    {
+        LOG_ERROR(network_logger, "Tried to send data to a peer that had no open data channel");
+        return;
+    }
 
     try
     {
@@ -211,7 +223,7 @@ void WebRtcTransport::Send(Address to, span<const uint8> data)
     }
     catch (const exception& e)
     {
-        // todo log
+        LOG_ERROR(network_logger, "Failed to send data to peer: {}", e.what());
     }
 }
 bool WebRtcTransport::Receive(Packet &out)

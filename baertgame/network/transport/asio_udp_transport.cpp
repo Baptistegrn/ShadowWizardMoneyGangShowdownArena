@@ -1,4 +1,5 @@
 #include "asio_udp_transport.hpp"
+#include "baertgame/dev/engine_loggers.hpp"
 
 namespace baert
 {
@@ -16,7 +17,10 @@ uintsize AsioUdpTransport::MaxPayload() const
 void AsioUdpTransport::Send(Address to, span<const uint8> data)
 {
     if (data.size() > MaxPayload())
-        return; // todo log
+    {
+        LOG_ERROR(network_logger, "Payload size exceeds maximum allowed");
+        return;
+    }
 
     auto endpoint = udp::endpoint(boost::asio::ip::address_v4(to.ip), to.port);
     auto ec = boost::system::error_code();
@@ -31,9 +35,15 @@ bool AsioUdpTransport::Receive(Packet &out)
 
     auto n = socket.receive_from(boost::asio::buffer(out.data), from, 0, ec);
     if (ec)
-        return false; // todo better handling
+    {
+        LOG_ERROR(network_logger, "Failed to receive data from UDP socket, error: {}", ec.message());
+        return false;
+    }
     if (n > MaxPayload())
-        return false; // todo better handling
+    {
+        LOG_ERROR(network_logger, "Received packet size exceeds maximum allowed");
+        return false;
+    }
 
     out.data.resize(n);
     out.from = {.ip = from.address().to_v4().to_uint(), .port = from.port()};
