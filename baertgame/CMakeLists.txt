@@ -42,6 +42,12 @@ CPMAddPackage(
 )
 
 CPMAddPackage(
+        NAME sigslot
+        VERSION 1.2.3
+        URL https://github.com/palacaze/sigslot/archive/refs/tags/v1.2.3.tar.gz
+)
+
+CPMAddPackage(
         NAME hlslpp
         VERSION 3.9
         URL https://github.com/redorav/hlslpp/archive/refs/tags/3.9.tar.gz
@@ -136,6 +142,7 @@ target_link_libraries(BaertGame PUBLIC
         fmt::fmt
         quill::quill
         hlslpp::hlslpp
+        sigslot
 )
 
 if (BAERTGAME_USE_MIMALLOC)
