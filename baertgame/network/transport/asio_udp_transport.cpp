@@ -31,12 +31,13 @@ bool AsioUdpTransport::Receive(Packet &out)
 {
     auto from = udp::endpoint();
     auto ec = boost::system::error_code();
-    out.data.resize(MaxPayload());
+    out.data.resize(MaxPayload() + 1); // sentinel byte to detect oversized packets
 
     auto n = socket.receive_from(boost::asio::buffer(out.data), from, 0, ec);
     if (ec)
     {
-        LOG_ERROR(network_logger, "Failed to receive data from UDP socket, error: {}", ec.message());
+        if (ec != boost::asio::error::would_block) // avoid error spam
+            LOG_ERROR(network_logger, "Failed to receive data from UDP socket, error: {}", ec.message());
         return false;
     }
     if (n > MaxPayload())

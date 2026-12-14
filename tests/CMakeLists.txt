@@ -8,11 +8,15 @@ CPMAddPackage(
 
 add_executable(tests
         network/transport/address_tests.cpp
+        globals.cpp
+        globals.hpp
+        network/transport/udp_transport_tests.cpp
+        main.cpp
 )
 
 target_link_libraries(tests PRIVATE
         BaertGame
-        Catch2::Catch2WithMain
+        Catch2::Catch2
 )
 
 list(APPEND CMAKE_MODULE_PATH "${Catch2_SOURCE_DIR}/extras")
