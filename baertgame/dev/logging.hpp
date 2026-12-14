@@ -1,5 +1,6 @@
 #pragma once
-#include <baertgame/common.hpp>
+#include "baertgame/common.hpp"
+
 #include <quill/Logger.h>
 #include <quill/LogMacros.h>
 
@@ -30,4 +31,4 @@ constexpr LogDestination DefaultLogDestination()
     return LogDestination::File;
 #endif
 }
-}
+} // namespace baert

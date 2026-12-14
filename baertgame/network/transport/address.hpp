@@ -1,7 +1,6 @@
 #pragma once
 #include "baertgame/common.hpp"
 
-#include <cstdint>
 #include <compare>
 
 namespace baert
@@ -26,4 +25,4 @@ struct AddressHash
 {
     uintsize operator()(Address address) const noexcept;
 };
-}
+} // namespace baert

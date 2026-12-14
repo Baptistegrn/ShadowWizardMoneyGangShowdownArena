@@ -1,6 +1,6 @@
 #pragma once
 
-#include "baertgame/platform/window.hpp"
+#include "renderer.hpp"
 
 #include <hlsl++.h>
 #include <SDL3/SDL.h>
@@ -12,17 +12,15 @@ using namespace hlslpp;
 
 class Texture
 {
-public:
-    Texture(Window& win, const std::string& path);
+  public:
+    Texture(Renderer *renderer, const std::string &path);
     ~Texture();
 
-    Texture(const Texture&) = delete;
-    Texture& operator=(const Texture&) = delete;
+    Texture(const Texture &) = delete;
+    Texture &operator=(const Texture &) = delete;
 
-
-    Texture(Texture&& other) noexcept;
-    Texture& operator=(Texture&& other) noexcept;
-
+    Texture(Texture &&other) noexcept;
+    Texture &operator=(Texture &&other) noexcept;
 
     /// draw texture at point pos.x and pos.y with original size
     void Draw(float2 pos) const;
@@ -39,9 +37,9 @@ public:
     float GetHeight() const;
 
   private:
-    SDL_Renderer* renderer = nullptr;
-    SDL_Texture*  tex = nullptr;
-    float width  = 0;
+    Renderer* renderer = nullptr;
+    SDL_Texture *tex = nullptr;
+    float width = 0;
     float height = 0;
 };
-}
+} // namespace baert

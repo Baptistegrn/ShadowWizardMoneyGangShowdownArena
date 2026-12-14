@@ -6,12 +6,7 @@ namespace baert
 {
 string Address::ToUrl() const
 {
-    return fmt::format("{}.{}.{}.{}:{}",
-        ip >> 24,
-        (ip >> 16) & 255,
-        (ip >> 8) & 255,
-        ip & 255,
-        port);
+    return fmt::format("{}.{}.{}.{}:{}", ip >> 24, (ip >> 16) & 255, (ip >> 8) & 255, ip & 255, port);
 }
 Address Address::Create(uint8 ip1, uint8 ip2, uint8 ip3, uint8 ip4, uint16 port)
 {

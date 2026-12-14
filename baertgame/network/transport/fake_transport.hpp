@@ -29,7 +29,8 @@ class FakeTransport : public ITransport
     size_t max_payload;
     FakeNetwork network;
     Address self;
-public:
+
+  public:
     FakeTransport(FakeNetwork network, Address self, size_t max_payload = 1200);
 
     void Send(Address to, span<const uint8> data) override;

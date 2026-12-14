@@ -35,7 +35,8 @@ struct WebRtcTransport::State : public enable_shared_from_this<State>
     void TrySendSdp(Address address)
     {
         auto peer = Get(address);
-        if (!peer.websocket || !peer.websocket->isOpen() || !peer.peer_connection || peer.peer_connection->gatheringState() != rtc::PeerConnection::GatheringState::Complete)
+        if (!peer.websocket || !peer.websocket->isOpen() || !peer.peer_connection ||
+            peer.peer_connection->gatheringState() != rtc::PeerConnection::GatheringState::Complete)
         {
             LOG_ERROR(network_logger, "Tried to send SDP to an invalid peer");
             return;
@@ -64,10 +65,11 @@ struct WebRtcTransport::State : public enable_shared_from_this<State>
         config.iceServers.emplace_back(stun_server);
         auto stun_connection = make_shared<rtc::PeerConnection>(config);
 
-        stun_connection->onGatheringStateChange([weak = weak_from_this(), address](rtc::PeerConnection::GatheringState state) {
-            if (auto self = weak.lock())
-                self->TrySendSdp(address);
-        });
+        stun_connection->onGatheringStateChange(
+            [weak = weak_from_this(), address](rtc::PeerConnection::GatheringState state) {
+                if (auto self = weak.lock())
+                    self->TrySendSdp(address);
+            });
 
         auto lock = lock_guard(mutex);
         peers[address].peer_connection = stun_connection;
@@ -121,7 +123,7 @@ struct WebRtcTransport::State : public enable_shared_from_this<State>
                     pc->setRemoteDescription(rtc::Description(*sdp, "offer"));
                 }
             }
-            catch (const std::exception & e)
+            catch (const std::exception &e)
             {
                 LOG_ERROR(network_logger, "Bad input when setting remote description: {}", e.what());
             }
@@ -157,23 +159,22 @@ WebRtcTransport::WebRtcTransport(string stun_server, uint16 port) : state(make_s
     auto config = rtc::WebSocketServer::Configuration();
     config.port = port;
     state->server = std::make_unique<rtc::WebSocketServer>(config);
-    state->server->onClient(
-        [weak = std::weak_ptr(state)](std::shared_ptr<rtc::WebSocket> ws) {
-            auto self = weak.lock();
-            if (!self)
-                return;
-            Address address;
-            {
-                std::lock_guard lock(self->mutex);
-                address = {0, self->nextId++};
-            }
-            self->SetSocket(address, ws, false);
-        });
+    state->server->onClient([weak = std::weak_ptr(state)](std::shared_ptr<rtc::WebSocket> ws) {
+        auto self = weak.lock();
+        if (!self)
+            return;
+        Address address;
+        {
+            std::lock_guard lock(self->mutex);
+            address = {0, self->nextId++};
+        }
+        self->SetSocket(address, ws, false);
+    });
 #endif
 }
 WebRtcTransport::~WebRtcTransport()
 {
-#ifndef  __EMSCRIPTEN__
+#ifndef __EMSCRIPTEN__
     state->server.reset();
 #endif
     auto old = boost::unordered_flat_map<Address, State::Peer, AddressHash>();
@@ -197,7 +198,7 @@ void WebRtcTransport::Send(Address to, span<const uint8> data)
 
     auto peer = state->Get(to);
     if (peer.peer_connection && (peer.peer_connection->state() == rtc::PeerConnection::State::Failed ||
-                    peer.peer_connection->state() == rtc::PeerConnection::State::Closed))
+                                 peer.peer_connection->state() == rtc::PeerConnection::State::Closed))
     {
         std::lock_guard lock(state->mutex);
         state->peers.erase(to); // next send should reconnect
@@ -219,9 +220,9 @@ void WebRtcTransport::Send(Address to, span<const uint8> data)
 
     try
     {
-        peer.data_channel->send(reinterpret_cast<const byte*>(data.data()), data.size());
+        peer.data_channel->send(reinterpret_cast<const byte *>(data.data()), data.size());
     }
-    catch (const exception& e)
+    catch (const exception &e)
     {
         LOG_ERROR(network_logger, "Failed to send data to peer: {}", e.what());
     }
@@ -233,7 +234,7 @@ bool WebRtcTransport::Receive(Packet &out)
         return false;
 
     auto &[key, bytes] = state->inbox.front();
-    auto begin = reinterpret_cast<const uint8*>(bytes.data());
+    auto begin = reinterpret_cast<const uint8 *>(bytes.data());
 
     out.data.assign(begin, begin + bytes.size());
     out.from = key;
@@ -241,4 +242,4 @@ bool WebRtcTransport::Receive(Packet &out)
 
     return true;
 }
-} // baert
+} // namespace baert

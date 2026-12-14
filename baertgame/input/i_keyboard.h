@@ -5,18 +5,19 @@
 
 namespace baert
 {
-class IKeyboard {
-public:
+class IKeyboard
+{
+  public:
     virtual ~IKeyboard() = default;
 
     void UpdateKeyboard();
-    bool OnKeyboardEvent(const SDL_Event& event);
+    bool OnKeyboardEvent(const SDL_Event &event);
 
     bool IsKeyDown(SDL_Scancode scancode) const;
     bool IsKeyPressed(SDL_Scancode scancode) const;
     bool IsKeyReleased(SDL_Scancode scancode) const;
 
-private:
+  private:
     std::array<KeyState, SDL_SCANCODE_COUNT> keys{};
 };
-}
+} // namespace baert

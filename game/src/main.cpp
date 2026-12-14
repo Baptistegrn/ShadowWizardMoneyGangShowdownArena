@@ -2,7 +2,7 @@
 
 using namespace baert;
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     InitEngineLoggers(quill::LogLevel::Debug, LogDestination::Console);
 

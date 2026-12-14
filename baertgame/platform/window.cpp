@@ -4,8 +4,6 @@
 
 #include "baertgame/utils/sdl/sdl_exception.hpp"
 
-#include <stdexcept>
-
 namespace baert
 {
 Window::Window(const std::string &title, int width, int height) : width(width), height(height)

@@ -29,9 +29,10 @@ void FakeTransport::Send(Address to, span<const uint8> data)
 bool FakeTransport::Receive(Packet &out)
 {
     // walks through packets that have arrived by now
-    for (auto it = network.queue.begin(); // start at the beginning of the queue
-        it != network.queue.end() && it->first <= network.now; // iterator didnt reach the end and packet arrives at a moment inferior to the current fake time
-        ++it) // move it to next element of queue
+    for (auto it = network.queue.begin();                       // start at the beginning of the queue
+         it != network.queue.end() && it->first <= network.now; // iterator didnt reach the end and packet arrives at a
+                                                                // moment inferior to the current fake time
+         ++it)                                                  // move it to next element of queue
     {
         // if its not for us
         if (it->second.to != self)
@@ -50,4 +51,4 @@ uintsize FakeTransport::MaxPayload() const
 {
     return max_payload;
 }
-} // baert
+} // namespace baert

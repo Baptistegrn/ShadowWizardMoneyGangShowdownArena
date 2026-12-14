@@ -3,7 +3,6 @@
 #include "packet.hpp"
 #include "baertgame/common.hpp"
 
-#include <cstdint>
 #include <span>
 namespace baert
 {
@@ -20,7 +19,7 @@ struct ITransport
     virtual void Send(Address to, span<const uint8> data) = 0;
 
     /// receives a packet from any peer, returns true if a packet was received, false otherwise
-    virtual bool Receive(Packet& out) = 0;
+    virtual bool Receive(Packet &out) = 0;
 };
 
 } // namespace baert
