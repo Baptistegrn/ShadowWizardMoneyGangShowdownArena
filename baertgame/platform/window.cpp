@@ -1,18 +1,16 @@
 #pragma once
 
-
 #include "window.hpp"
 
 #include <stdexcept>
 
-namespace baert {
-Window::Window(const std::string& title, int width, int height)
-    : width(width), height(height)
+namespace baert
+{
+Window::Window(const std::string &title, int width, int height) : width(width), height(height)
 {
     // SDL3 : true si OK
     if (!SDL_Init(SDL_INIT_VIDEO))
         throw std::runtime_error(std::string("SDL_Init: ") + SDL_GetError());
-
 
     window = SDL_CreateWindow(title.c_str(), width, height, 0);
     if (!window)
@@ -21,14 +19,14 @@ Window::Window(const std::string& title, int width, int height)
     renderer = SDL_CreateRenderer(window, nullptr);
     if (!renderer)
         throw std::runtime_error(std::string("SDL_CreateRenderer: ") + SDL_GetError());
-
-    SDL_SetRenderVSync(renderer, 1);
 }
 
 Window::~Window()
 {
-    if (renderer) SDL_DestroyRenderer(renderer);
-    if (window)   SDL_DestroyWindow(window);
+    if (renderer)
+        SDL_DestroyRenderer(renderer);
+    if (window)
+        SDL_DestroyWindow(window);
     SDL_Quit();
 }
 
@@ -54,4 +52,4 @@ void Window::Present()
 {
     SDL_RenderPresent(renderer);
 }
-} // baert
+} // namespace baert
