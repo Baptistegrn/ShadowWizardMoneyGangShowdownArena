@@ -8,7 +8,7 @@ namespace baert
 {
 Window::Window(const std::string &title, int width, int height) : width(width), height(height)
 {
-    // SDL3 : true si OK
+    // SDL3 : true if OK
     if (!SDL_Init(SDL_INIT_VIDEO))
         throw std::runtime_error(std::string("SDL_Init: ") + SDL_GetError());
 
@@ -51,5 +51,13 @@ void Window::Clear(Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 void Window::Present()
 {
     SDL_RenderPresent(renderer);
+}
+bool Window::IsOpen() const
+{
+    return open;
+}
+SDL_Renderer *Window::GetRenderer() const
+{
+    return renderer;
 }
 } // namespace baert

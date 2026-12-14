@@ -18,11 +18,11 @@ public:
 
     Texture(const Texture&) = delete;
     Texture& operator=(const Texture&) = delete;
-    // Copie interdite (double destruction du pointeur SDL sinon)
+
 
     Texture(Texture&& other) noexcept;
     Texture& operator=(Texture&& other) noexcept;
-    // Déplacement autorisé : on vole les ressources de l'autre objet
+
 
     /// draw texture at point pos.x and pos.y with original size
     void Draw(float2 pos) const;
@@ -39,8 +39,8 @@ public:
     float GetHeight() const;
 
   private:
-    SDL_Renderer* renderer = nullptr;  // Appartient à window, on ne le détruit pas
-    SDL_Texture*  tex = nullptr;  // Appartient à nous, on la détruit
+    SDL_Renderer* renderer = nullptr;
+    SDL_Texture*  tex = nullptr;
     float width  = 0;
     float height = 0;
 };
