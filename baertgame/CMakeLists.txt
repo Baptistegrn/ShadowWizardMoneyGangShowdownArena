@@ -88,8 +88,9 @@ file(WRITE "${FILE}" "${content}")
 
 CPMAddPackage(
         NAME hlslpp
-        VERSION 3.9.1
-        URL https://github.com/redorav/hlslpp/archive/refs/tags/3.9.tar.gz
+        GITHUB_REPOSITORY redorav/hlslpp
+        GIT_TAG 3.9
+        GIT_SHALLOW TRUE
         DOWNLOAD_ONLY YES
         PATCH_COMMAND ${CMAKE_COMMAND} -DFILE=include/hlsl++/platforms/neon.h -P "${CMAKE_BINARY_DIR}/patch_hlslpp.cmake"
 )
