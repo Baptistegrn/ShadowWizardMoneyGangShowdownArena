@@ -9,6 +9,7 @@ add_library(BaertGame STATIC
         network/transport/fake_transport.hpp
         network/transport/web_rtc_transport.cpp
         network/transport/web_rtc_transport.hpp
+        network/transport/address.cpp
 )
 
 target_precompile_headers(BaertGame PUBLIC
@@ -116,22 +117,14 @@ target_link_libraries(BaertGame PUBLIC
         SDL3::SDL3-static
         SDL3_image::SDL3_image-static
         SDL3_mixer::SDL3_mixer-static
-#        Diligent-BuildSettings
-#        Diligent-Common
-#        Diligent-BasicPlatform
-#        Diligent-GraphicsTools
         Boost::unordered
         Boost::asio
         fmt::fmt
         quill::quill
         hlslpp::hlslpp
-)
+        LibDataChannel::LibDataChannelStatic
 
-if (WIN32)
-    target_link_libraries(BaertGame PUBLIC
-#            Diligent-GraphicsEngineD3D11-static
-    )
-endif ()
+)
 
 if (BAERTGAME_USE_MIMALLOC)
     CPMAddPackage(

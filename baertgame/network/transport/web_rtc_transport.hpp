@@ -6,10 +6,14 @@ namespace baert
     class WebRtcTransport : public ITransport
     {
     public:
-        size_t MaxPayload() const override;
-        int x;
+        explicit WebRtcTransport(string stun_server, uint16 port = 0);
+        ~WebRtcTransport() override;
+
+        uintsize MaxPayload() const override;
+        void Send(Address to, span<const uint8> data) override;
+        bool Receive(Packet &out) override;
     private:
-        int y;
-        void caca();
+        struct State;
+        shared_ptr<State> state;
     };
 } // baert
