@@ -7,7 +7,7 @@ CPMAddPackage(
 )
 
 add_executable(tests
-        example_tests.cpp
+        network/transport/address_tests.cpp
 )
 
 target_link_libraries(tests PRIVATE

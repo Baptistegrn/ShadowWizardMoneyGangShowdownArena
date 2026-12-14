@@ -7,7 +7,7 @@ FakeTransport::FakeTransport(FakeNetwork network, Address self, size_t max_paylo
 {
 }
 
-void FakeTransport::Send(Address to, span<const uint8_t> data)
+void FakeTransport::Send(Address to, span<const uint8> data)
 {
     if (data.size() > MaxPayload())
         return;
@@ -46,7 +46,7 @@ bool FakeTransport::Receive(Packet &out)
     return false;
 }
 
-size_t FakeTransport::MaxPayload() const
+uintsize FakeTransport::MaxPayload() const
 {
     return max_payload;
 }

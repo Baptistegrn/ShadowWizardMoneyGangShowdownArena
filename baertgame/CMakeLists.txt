@@ -1,18 +1,25 @@
 add_library(BaertGame STATIC
-        dummy.cpp
-        dummy.hpp
-        mimalloc_new_delete.cpp
+        common.hpp
         network/transport/i_transport.hpp
         network/transport/packet.hpp
         network/transport/asio_udp_transport.cpp
         network/transport/asio_udp_transport.hpp
         network/transport/address.hpp
+        network/transport/address.cpp
         network/transport/fake_transport.cpp
         network/transport/fake_transport.hpp
         platform/window.cpp
         platform/window.hpp
         graphics/texture.cpp
         graphics/texture.hpp
+        dev/logging.cpp
+        dev/logging.hpp
+        dev/engine_loggers.cpp
+        dev/engine_loggers.hpp
+)
+
+target_precompile_headers(BaertGame PUBLIC
+        pch.hpp
 )
 
 target_include_directories(BaertGame PUBLIC
@@ -21,24 +28,18 @@ target_include_directories(BaertGame PUBLIC
 
 #auto static
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
-#
-#CPMAddPackage(
-#        NAME             diligentcore
-#        GITHUB_REPOSITORY DiligentGraphics/DiligentCore
-#        GIT_TAG          API256021          # must be a tag or branch name for a shallow clone
-#        GIT_SHALLOW      TRUE            # --depth 1
-#        GIT_PROGRESS     TRUE            # optional, shows clone progress
-#)
-#
-#target_include_directories(BaertGame PUBLIC
-#        ${diligentcore_SOURCE_DIR}
-#        ${diligenttools_SOURCE_DIR}
-#        ${diligentfx_SOURCE_DIR}
-#)
-#
-#target_compile_definitions(BaertGame PUBLIC
-#        UNICODE
-#)
+
+CPMAddPackage(
+        NAME libdatachannel
+        GITHUB_REPOSITORY paullouisageneau/libdatachannel
+        GIT_TAG v0.25.0
+        GIT_SHALLOW TRUE
+        GIT_PROGRESS TRUE
+        OPTIONS
+            "NO_TESTS ON"
+            "NO_EXAMPLES ON"
+            "NO_MEDIA ON"
+)
 
 CPMAddPackage(
         NAME hlslpp
@@ -136,12 +137,6 @@ target_link_libraries(BaertGame PUBLIC
         quill::quill
         hlslpp::hlslpp
 )
-
-if (WIN32)
-    target_link_libraries(BaertGame PUBLIC
-#            Diligent-GraphicsEngineD3D11-static
-    )
-endif ()
 
 if (BAERTGAME_USE_MIMALLOC)
     CPMAddPackage(
