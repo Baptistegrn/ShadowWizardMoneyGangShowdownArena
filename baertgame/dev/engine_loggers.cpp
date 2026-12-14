@@ -9,9 +9,13 @@ quill::Logger* assets_logger = nullptr;
 
 void InitEngineLoggers(quill::LogLevel log_level, LogDestination log_destination)
 {
-    network_logger = NewLogger("network", log_level, log_destination);
-    physics_logger = NewLogger("physics", log_level, log_destination);
-    graphics_logger = NewLogger("graphics", log_level, log_destination);
-    assets_logger = NewLogger("assets", log_level, log_destination);
+    if (!network_logger)
+        network_logger = NewLogger("network", log_level, log_destination);
+    if (!physics_logger)
+        physics_logger = NewLogger("physics", log_level, log_destination);
+    if (!graphics_logger)
+        graphics_logger = NewLogger("graphics", log_level, log_destination);
+    if (!assets_logger)
+        assets_logger = NewLogger("assets", log_level, log_destination);
 }
 }
