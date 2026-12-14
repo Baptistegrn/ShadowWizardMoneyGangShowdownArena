@@ -16,6 +16,8 @@ add_library(BaertGame STATIC
         dev/logging.hpp
         dev/engine_loggers.cpp
         dev/engine_loggers.hpp
+        input/input_types.h
+        #todo : add input headers and source when class are implement
 )
 
 target_precompile_headers(BaertGame PUBLIC
