@@ -9,6 +9,11 @@ add_library(BaertGame STATIC
         network/transport/address.hpp
         network/transport/fake_transport.cpp
         network/transport/fake_transport.hpp
+        physics/hitbox.cpp
+        physics/hitbox.hpp
+        physics/collision_matrix.cpp
+        physics/collision_matrix.cpp
+        physics/collision_matrix.hpp
 )
 
 target_include_directories(BaertGame PUBLIC
