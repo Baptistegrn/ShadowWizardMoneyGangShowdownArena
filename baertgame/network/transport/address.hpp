@@ -12,6 +12,8 @@ struct Address
     uint32 ip;
     uint16 port;
 
+    static Address Create(uint8 ip1, uint8 ip2, uint8 ip3, uint8 ip4, uint16 port);
+
     string ToUrl() const;
     string ToWebsocketUrl() const;
 
@@ -20,7 +22,8 @@ struct Address
     uintsize hash() const noexcept;
 };
 
-struct AddressHash {
+struct AddressHash
+{
     uintsize operator()(Address address) const noexcept;
 };
 }

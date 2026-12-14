@@ -5,6 +5,7 @@ add_library(BaertGame STATIC
         network/transport/asio_udp_transport.cpp
         network/transport/asio_udp_transport.hpp
         network/transport/address.hpp
+        network/transport/address.cpp
         network/transport/fake_transport.cpp
         network/transport/fake_transport.hpp
         platform/window.cpp
@@ -28,6 +29,10 @@ CPMAddPackage(
         GIT_TAG v0.25.0
         GIT_SHALLOW TRUE
         GIT_PROGRESS TRUE
+        OPTIONS
+            "NO_TESTS ON"
+            "NO_EXAMPLES ON"
+            "NO_MEDIA ON"
 )
 
 CPMAddPackage(

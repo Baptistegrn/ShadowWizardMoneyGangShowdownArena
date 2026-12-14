@@ -13,6 +13,10 @@ string Address::ToUrl() const
         ip & 255,
         port);
 }
+Address Address::Create(uint8 ip1, uint8 ip2, uint8 ip3, uint8 ip4, uint16 port)
+{
+    return Address((ip1 << 24) | (ip2 << 16) | (ip3 << 8) | ip4, port);
+}
 string Address::ToWebsocketUrl() const
 {
     return fmt::format("ws://{}", ToUrl());
