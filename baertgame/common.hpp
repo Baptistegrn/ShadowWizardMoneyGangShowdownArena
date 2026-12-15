@@ -1,8 +1,14 @@
 #pragma once
 #include <cstdint>
 
+namespace hlslpp
+{
+
+}
+
 namespace baert
 {
+using namespace hlslpp;
 using namespace std;
 
 using int8 = std::int8_t;

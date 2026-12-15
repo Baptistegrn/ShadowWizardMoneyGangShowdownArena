@@ -38,6 +38,9 @@ add_library(BaertGame STATIC
         network/serialization/serialize_hlslpp.hpp
         network/messages/messages.hpp
         network/messages/received.hpp
+        gameplay/world.cpp
+        gameplay/world.hpp
+        gameplay/tick_input.hpp
         #todo : add input headers and source when class are implement
 )
 
