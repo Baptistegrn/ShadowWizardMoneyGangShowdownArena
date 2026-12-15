@@ -6,6 +6,7 @@ Fonctionnalités attendues:
 - Combat avec autre joueurs
 - Graphiques simples
 - Autorité du serveur
+  
 Fonctionnalités secondaires:
 - Meilleur rendu
 - Meilleur combat
