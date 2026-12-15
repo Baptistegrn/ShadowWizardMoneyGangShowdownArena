@@ -73,7 +73,8 @@ jobs:
           -DBUILD_TESTING=ON
 
       - name: Build tests
-        run: cmake --build build --target tests --config Debug --parallel
+        #out of memory when we use every threads so we limit to 2
+        run: cmake --build build --target tests --config Debug --parallel 2
 
       - name: Run tests
         run: ctest --test-dir build -C Debug --output-on-failure

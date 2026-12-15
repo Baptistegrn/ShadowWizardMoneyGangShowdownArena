@@ -2,9 +2,18 @@ name: Build
 
 on:
   push:
-    branches: [ "**" ]
-    tags: [ "v*.*.*" ]
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
   pull_request:
+    branches:
+      - main
+
+#thanks to Clementine Nebut for this idea
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   format:
@@ -15,27 +24,30 @@ jobs:
     name: level1
     uses: ./.github/workflows/build-desktop.yml
 
-#TODO: make web compile
-#  build-web:
-#    name: level1
-#    uses: ./.github/workflows/build-web.yml
+  #TODO: make web compile
+  #  build-web:
+  #    name: level1
+  #    if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/v')
+  #    uses: ./.github/workflows/build-web.yml
 
   build-android:
     name: level1
+    if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/v')
     uses: ./.github/workflows/build-android.yml
 
   build-ios:
     name: level1
+    if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/tags/v')
     uses: ./.github/workflows/build-ios.yml
 
   tests:
     name: level2
     needs: [ build ]
+    if: github.event_name == 'push'
     uses: ./.github/workflows/tests.yml
 
   release:
     name: level3
-    #add build-wasm if compilation work
     needs: [ build, build-android, build-ios, tests ]
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
