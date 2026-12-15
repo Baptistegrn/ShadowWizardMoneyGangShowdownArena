@@ -16,10 +16,10 @@ struct FakeNetwork
         vector<uint8_t> data;
     };
 
-    chrono::steady_clock::time_point now;
-    chrono::steady_clock::duration latency;
-    chrono::steady_clock::duration jitter;
-    double loss; // 0.0 to 1.0
+    chrono::steady_clock::time_point now{};
+    chrono::steady_clock::duration latency{};
+    chrono::steady_clock::duration jitter{};
+    double loss = 0.0; // 0.0 to 1.0
     mt19937 rng;
     multimap<chrono::steady_clock::time_point, InFlight> queue; // which packets arrive when
 };
@@ -27,11 +27,11 @@ struct FakeNetwork
 class FakeTransport : public ITransport
 {
     size_t max_payload;
-    FakeNetwork network;
+    FakeNetwork &network; // shared by all peers, must outlive the transport
     Address self;
 
   public:
-    FakeTransport(FakeNetwork network, Address self, size_t max_payload = 1200);
+    FakeTransport(FakeNetwork &network, Address self, size_t max_payload = 1200);
 
     void Send(Address to, span<const uint8> data) override;
     bool Receive(Packet &out) override;

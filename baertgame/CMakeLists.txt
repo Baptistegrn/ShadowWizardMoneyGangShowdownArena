@@ -21,6 +21,9 @@ add_library(BaertGame STATIC
         graphics/renderer.hpp
         utils/sdl/sdl_exception.cpp
         utils/sdl/sdl_exception.hpp
+        network/application/connection.cpp
+        network/application/connection.hpp
+        network/application/delivery.hpp
         #todo : add input headers and source when class are implement
 )
 

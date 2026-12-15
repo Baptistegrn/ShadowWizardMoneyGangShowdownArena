@@ -2,7 +2,7 @@
 
 namespace baert
 {
-FakeTransport::FakeTransport(FakeNetwork network, Address self, size_t max_payload)
+FakeTransport::FakeTransport(FakeNetwork &network, Address self, size_t max_payload)
     : network(network), self(self), max_payload(max_payload)
 {
 }
