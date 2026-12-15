@@ -49,4 +49,4 @@ void Writer::Fail()
 {
     throw runtime_error("Writer shouldn't fail");
 }
-} // baert
+} // namespace baert

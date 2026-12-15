@@ -10,8 +10,7 @@ using namespace hlslpp;
 /// specialized serialisez for hlslpp float2
 template <> struct Serializer<float2>
 {
-    template <Stream S>
-    static void Apply(S& s, float2& v)
+    template <Stream S> static void Apply(S &s, float2 &v)
     {
         auto x = v.x;
         auto y = v.y;
@@ -21,4 +20,4 @@ template <> struct Serializer<float2>
             v = float2(x, y);
     }
 };
-}
+} // namespace baert

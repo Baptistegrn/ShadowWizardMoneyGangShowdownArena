@@ -15,7 +15,7 @@ vector<uint8> WriteToBytes(T value)
 }
 
 template <class T>
-bool ReadFromBytes(span <const uint8> bytes, T &out)
+bool ReadFromBytes(span<const uint8> bytes, T &out)
 {
     auto reader = Reader{.data = bytes};
     Serialize(reader, out);
@@ -132,17 +132,17 @@ TEST_CASE("Serialize round trips strings", "[network][serialization][serialize]"
     REQUIRE(RoundTrip<std::string>("hello") == "hello");
     REQUIRE(RoundTrip<std::string>("") == "");
 
-    std::string longest(256, 'x');
+    auto longest = std::string(256, 'x');
     REQUIRE(RoundTrip(longest) == longest);
 }
 
 TEST_CASE("Serialize fails on strings over the max length", "[network][serialization][serialize]")
 {
-    // Length prefix of 300 (little endian) followed by 300 bytes
-    std::vector<uint8> bytes{0xFF, 0xFF};
+    // Length prefix of 65535 (little endian) followed by 2000 bytes
+    auto bytes = std::vector<uint8>{0xFF, 0xFF};
     bytes.insert(bytes.end(), 2000, 'a');
 
-    std::string out;
+    auto out = std::string();
     REQUIRE_FALSE(ReadFromBytes(bytes, out));
     REQUIRE(out.empty());
 }
@@ -150,33 +150,33 @@ TEST_CASE("Serialize fails on strings over the max length", "[network][serializa
 TEST_CASE("Serialize fails on string length larger than the packet", "[network][serialization][serialize]")
 {
     // Claims 10 bytes but only 3 follow
-    std::vector<uint8> bytes{0x0A, 0x00, 'a', 'b', 'c'};
+    auto bytes = std::vector<uint8>{0x0A, 0x00, 'a', 'b', 'c'};
 
-    std::string out;
+    auto out = std::string();
     REQUIRE_FALSE(ReadFromBytes(bytes, out));
 }
 
 TEST_CASE("Serialize round trips vectors", "[network][serialization][serialize]")
 {
-    std::vector<uint32> values{1, 2, 3, 0xFFFFFFFF};
+    auto values = std::vector<uint32>{1, 2, 3, 0xFFFFFFFF};
     REQUIRE(RoundTrip(values) == values);
 
-    std::vector<uint32> empty;
+    auto empty = std::vector<uint32>();
     REQUIRE(RoundTrip(empty).empty());
 }
 
 TEST_CASE("Serialize fails on vectors over the max count", "[network][serialization][serialize]")
 {
-    // Count of 1025 (little endian); rejected before any element is read
-    std::vector<uint8> bytes{0x01, 0x04};
+    // Count of 1025 as a u32 (little endian); rejected before any element is read
+    auto bytes = std::vector<uint8>{0x01, 0x04, 0x00, 0x00};
 
-    std::vector<uint8> out;
+    auto out = std::vector<uint8>();
     REQUIRE_FALSE(ReadFromBytes(bytes, out));
 }
 
 TEST_CASE("Serialize round trips aggregates", "[network][serialization][serialize]")
 {
-    Message in{42, 1.5f, -2.25f, 0b101, "move"};
+    auto in = Message{42, 1.5f, -2.25f, 0b101, "move"};
     auto out = RoundTrip(in);
 
     REQUIRE(out.tick == 42);
@@ -188,7 +188,7 @@ TEST_CASE("Serialize round trips aggregates", "[network][serialization][serializ
 
 TEST_CASE("Serialize round trips nested aggregates", "[network][serialization][serialize]")
 {
-    Nested in{{7, 0.5f}, true, {{1, 1.0f}, {2, 2.0f}}};
+    auto in = Nested{{7, 0.5f}, true, {{1, 1.0f}, {2, 2.0f}}};
     auto out = RoundTrip(in);
 
     REQUIRE(out.inner.id == 7);
@@ -210,10 +210,10 @@ TEST_CASE("Serialize fails on truncated data", "[network][serialization][seriali
     auto bytes = WriteToBytes(Message{42, 1.5f, -2.25f, 3, "move"});
 
     // Every strict prefix of a valid message must be rejected
-    for (size_t length = 0; length < bytes.size(); ++length)
+    for (auto length = uintsize(0); length < bytes.size(); ++length)
     {
-        std::vector<uint8> truncated(bytes.begin(), bytes.begin() + length);
-        Message out{};
+        auto truncated = std::vector<uint8>(bytes.begin(), bytes.begin() + length);
+        auto out = Message{};
         INFO("truncated length: " << length);
         REQUIRE_FALSE(ReadFromBytes(truncated, out));
     }
@@ -221,11 +221,11 @@ TEST_CASE("Serialize fails on truncated data", "[network][serialization][seriali
 
 TEST_CASE("Serialize fails on empty data", "[network][serialization][serialize]")
 {
-    std::vector<uint8> empty;
+    auto empty = std::vector<uint8>();
 
-    uint8 a = 0;
-    uint32 b = 0;
-    std::string c;
+    auto a = uint8(0);
+    auto b = uint32(0);
+    auto c = std::string();
     REQUIRE_FALSE(ReadFromBytes(empty, a));
     REQUIRE_FALSE(ReadFromBytes(empty, b));
     REQUIRE_FALSE(ReadFromBytes(empty, c));
@@ -233,11 +233,11 @@ TEST_CASE("Serialize fails on empty data", "[network][serialization][serialize]"
 
 TEST_CASE("Serialize consumes exactly the written bytes", "[network][serialization][serialize]")
 {
-    Message in{1, 2.0f, 3.0f, 4, "abc"};
+    auto in = Message{1, 2.0f, 3.0f, 4, "abc"};
     auto bytes = WriteToBytes(in);
 
-    Reader reader{bytes};
-    Message out{};
+    auto reader = Reader{.data = bytes};
+    auto out = Message{};
     Serialize(reader, out);
 
     REQUIRE(reader.ok);
@@ -246,14 +246,14 @@ TEST_CASE("Serialize consumes exactly the written bytes", "[network][serializati
 
 TEST_CASE("Reader stays failed after a failed Serialize", "[network][serialization][serialize]")
 {
-    std::vector<uint8> bytes{0x01, 0x02};
+    auto bytes = std::vector<uint8>{0x01, 0x02};
 
-    Reader reader{bytes};
-    uint32 tooBig = 0;
+    auto reader = Reader{.data = bytes};
+    auto tooBig = uint32(0);
     Serialize(reader, tooBig); // needs 4 bytes, only 2 available
     REQUIRE_FALSE(reader.ok);
 
-    uint8 small = 0;
+    auto small = uint8(0);
     Serialize(reader, small); // would fit, but the reader is already failed
     REQUIRE_FALSE(reader.ok);
     REQUIRE(small == 0);
