@@ -21,7 +21,6 @@ class Window
 
     bool IsOpen() const;
 
-
   private:
     SDL_Window *window = nullptr;
     int width;
