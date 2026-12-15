@@ -2,7 +2,7 @@ set(GAME_SOURCES
         src/main.cpp
 )
 
-if(ANDROID)
+if (ANDROID)
     add_library(ShadowWizardMoneyGangShowdown SHARED
             ${GAME_SOURCES}
     )
@@ -17,13 +17,13 @@ if(ANDROID)
             -Wl,-u,JNI_OnLoad
             -Wl,-u,main # standard main
     )
-else()
+else ()
     add_executable(ShadowWizardMoneyGangShowdown
             ${GAME_SOURCES}
     )
-endif()
+endif ()
 
-if(EMSCRIPTEN)
+if (EMSCRIPTEN)
     #default html by emcripten TODO :create html file for our game
     set_target_properties(ShadowWizardMoneyGangShowdown PROPERTIES SUFFIX ".html")
     target_link_options(ShadowWizardMoneyGangShowdown PRIVATE
@@ -31,7 +31,7 @@ if(EMSCRIPTEN)
             #-sINITIAL_MEMORY=128MB
             #-sALLOW_MEMORY_GROWTH=1
     )
-endif()
+endif ()
 
 target_link_libraries(ShadowWizardMoneyGangShowdown PRIVATE
         BaertGame

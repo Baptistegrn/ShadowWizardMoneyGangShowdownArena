@@ -1,5 +1,5 @@
 #include "catch2/catch_test_macros.hpp"
-
+#include <thread>
 #include <baertgame/network/transport/address.hpp>
 
 using namespace baert;

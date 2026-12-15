@@ -13,7 +13,7 @@ ANDROID_SRC_DIR = Path("android-project")
 # assets of the game
 GAME_ASSETS_DIR = Path("game/assets")
 
-#game name
+# game name
 PREFIX = "ShadowWizardMoneyGangShowdown"
 
 STANDARD_PLATFORMS = [
@@ -25,7 +25,7 @@ STANDARD_PLATFORMS = [
     "windows-arm64",
     "ios-arm64",
     # uncomment this if wasm build work
-    #"wasm",
+    # "wasm",
 ]
 
 ANDROID_ABIS = ["armeabi-v7a", "arm64-v8a", "x86", "x86_64"]
@@ -89,7 +89,7 @@ def prepare_android() -> None:
                 ARTIFACTS_DIR / f"{PREFIX}-android-{abi}",
                 android_dst / "app/src/main/jniLibs" / abi,
                 suffix=".so",
-                )
+            )
 
 
 def main() -> None:

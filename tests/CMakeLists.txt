@@ -3,7 +3,7 @@ CPMAddPackage(
         VERSION 3.16.1
         URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.16.1.tar.gz
         OPTIONS
-            "CATCH_BUILD_TESTING OFF"
+        "CATCH_BUILD_TESTING OFF"
 )
 
 add_executable(tests

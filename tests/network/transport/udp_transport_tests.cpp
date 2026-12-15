@@ -1,7 +1,7 @@
 #include "baertgame/network/transport/asio_udp_transport.hpp"
 #include "catch2/catch_test_macros.hpp"
 #include "tests/globals.hpp"
-
+#include <thread>
 #include <baertgame/network/transport/address.hpp>
 #include <chrono>
 

@@ -37,7 +37,7 @@ class Texture
     float GetHeight() const;
 
   private:
-    Renderer* renderer = nullptr;
+    Renderer *renderer = nullptr;
     SDL_Texture *tex = nullptr;
     float width = 0;
     float height = 0;

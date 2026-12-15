@@ -48,10 +48,16 @@ if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
             "USE_STATIC_MBEDTLS_LIBRARY ON"
             "USE_SHARED_MBEDTLS_LIBRARY OFF"
     )
+    if (NOT TARGET MbedTLS::MbedTLS)
+        add_library(mbedtls_bundle INTERFACE)
+        target_link_libraries(mbedtls_bundle INTERFACE mbedtls mbedx509 mbedcrypto)
+        target_include_directories(mbedtls_bundle INTERFACE "${MbedTLS_SOURCE_DIR}/include")
+        add_library(MbedTLS::MbedTLS ALIAS mbedtls_bundle)
+    endif ()
     set(DATACHANNEL_TLS_OPT "USE_MBEDTLS ON")
-else()
+else ()
     set(DATACHANNEL_TLS_OPT "USE_MBEDTLS OFF")
-endif()
+endif ()
 
 CPMAddPackage(
         NAME libdatachannel
