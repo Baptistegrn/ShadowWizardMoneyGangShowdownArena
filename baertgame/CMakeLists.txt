@@ -25,7 +25,7 @@ add_library(BaertGame STATIC
         network/application/connection.hpp
         network/application/delivery.hpp
         input/input.cpp
-        input/input.hpp
+        input/i_input.hpp
 )
 
 target_precompile_headers(BaertGame PUBLIC
