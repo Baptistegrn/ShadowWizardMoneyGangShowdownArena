@@ -4,8 +4,7 @@
 #include "baertgame/input/button_state.hpp"
 #include "baertgame/platform/window.hpp"
 #include "quill/Logger.h"
-
-#include <SDL3/SDL_mouse.h>
+#include <SDL3/SDL.h>
 #include <cmath>
 
 namespace baert
@@ -136,8 +135,15 @@ Input::Input()
     : keys(ToInt(Keys::Count)), mouse(ToInt(MouseButton::Count)), pad(ToInt(PadButton::Count)),
       axis(ToInt(Axis::Count)), axis_values(ToInt(Axis::Count), 0.0f)
 {
+    if (!SDL_InitSubSystem(SDL_INIT_JOYSTICK))
+        LOG_ERROR(input_logger, "Failed to init joystick subsystem : {}", SDL_GetError());
+
+    if (!SDL_InitSubSystem(SDL_INIT_GAMEPAD))
+        LOG_ERROR(input_logger, "Failed to init gamepad subsystem : {}", SDL_GetError());
     mouse_pos = GetMouse();
 }
+
+
 
 void Input::Clean()
 {
@@ -465,3 +471,5 @@ hlslpp::float2 Input::GetMouse() const
 }
 
 } // namespace baert
+
+
