@@ -16,7 +16,7 @@ add_library(BaertGame STATIC
         dev/logging.hpp
         dev/engine_loggers.cpp
         dev/engine_loggers.hpp
-        input/input_types.h
+        input/input_types.hpp
         graphics/renderer.cpp
         graphics/renderer.hpp
         utils/sdl/sdl_exception.cpp
@@ -24,7 +24,8 @@ add_library(BaertGame STATIC
         network/application/connection.cpp
         network/application/connection.hpp
         network/application/delivery.hpp
-        #todo : add input headers and source when class are implement
+        input/input.cpp
+        input/i_input.hpp
 )
 
 target_precompile_headers(BaertGame PUBLIC
@@ -155,6 +156,8 @@ CPMAddPackage(
         NAME fmt
         VERSION 12.2.1
         URL https://github.com/fmtlib/fmt/releases/download/12.2.1/fmt-12.2.1.zip
+        OPTIONS
+        "FMT_MODULE OFF"
 )
 
 CPMAddPackage(

@@ -6,6 +6,7 @@ quill::Logger *network_logger = nullptr;
 quill::Logger *physics_logger = nullptr;
 quill::Logger *graphics_logger = nullptr;
 quill::Logger *assets_logger = nullptr;
+quill::Logger *input_logger = nullptr;
 
 void InitEngineLoggers(quill::LogLevel log_level, LogDestination log_destination)
 {
@@ -17,5 +18,7 @@ void InitEngineLoggers(quill::LogLevel log_level, LogDestination log_destination
         graphics_logger = NewLogger("graphics", log_level, log_destination);
     if (!assets_logger)
         assets_logger = NewLogger("assets", log_level, log_destination);
+    if (!input_logger)
+        input_logger = NewLogger("input", log_level, log_destination);
 }
 } // namespace baert
