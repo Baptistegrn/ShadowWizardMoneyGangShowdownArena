@@ -70,7 +70,7 @@ void Reader::f64(double &v)
 
 void Reader::str(string &v, uintsize max_size)
 {
-    uint16 length = 0;
+    auto length = uint16();
     u16(length);
     if (!ok)
         return;

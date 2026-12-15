@@ -34,9 +34,15 @@ void Writer::f64(double v)
     memcpy(&b, &v, sizeof(double));
     u64(b);
 }
-void Writer::str(string_view s)
+void Writer::str(string_view s, uintsize max_size)
 {
-    u32(s.size());
+    if (s.size() > max_size || s.size() > UINT16_MAX)
+    {
+        Fail();
+        return;
+    }
+
+    u16(s.size());
     buf.insert(buf.end(), s.begin(), s.end());
 }
 void Writer::Fail()

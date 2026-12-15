@@ -4,11 +4,12 @@
 namespace baert
 {
 
-class Reader
+/// reads bytes sequentially from `data`
+struct Reader
 {
     static constexpr auto kWriting = false;
 
-    span<uint8> data;
+    span<const uint8> data;
     uintsize position = 0;
     bool ok = true;
 
@@ -19,11 +20,6 @@ class Reader
     void f32(float& v);
     void f64(double& v);
     void str(string& v, uintsize max_size = 512);
-
-    float f32();
-    double f64();
-
-    string str(uintsize max_length = 512);
 
     void Fail();
 };

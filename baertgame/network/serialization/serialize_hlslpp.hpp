@@ -7,6 +7,7 @@ namespace baert
 {
 using namespace hlslpp;
 
+/// specialized serialisez for hlslpp float2
 template <> struct Serializer<float2>
 {
     template <Stream S>

@@ -7,11 +7,12 @@
 namespace baert
 {
 
+/// write bytes sequentially into bug
 struct Writer
 {
     static constexpr auto kWriting = true;
 
-    vector<uint8> buf;
+    vector<uint8> buf; // could be a span especially if we want to reuse buffers later
 
     void u8(uint8 v);
     void u16(uint16 v);
@@ -21,7 +22,7 @@ struct Writer
     void f32(float v);
     void f64(double v);
 
-    void str(string_view s);
+    void str(string_view s, uintsize max_size);
 
     void Fail();
 };
