@@ -15,6 +15,8 @@ add_library(BaertGame STATIC
         physics/collision_matrix.cpp
         physics/collision_matrix.cpp
         physics/collision_matrix.hpp
+        physics/tableau_chunk.hpp
+        physics/tableau_chunk.cpp
         platform/window.cpp
         platform/window.hpp
         graphics/texture.cpp
@@ -144,8 +146,6 @@ CPMAddPackage(
         NAME fmt
         VERSION 12.2.1
         URL https://github.com/fmtlib/fmt/releases/download/12.2.1/fmt-12.2.1.zip
-        OPTIONS
-        "FMT_MODULE OFF"
 )
 
 CPMAddPackage(

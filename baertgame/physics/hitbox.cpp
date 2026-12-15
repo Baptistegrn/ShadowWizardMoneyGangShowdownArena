@@ -38,6 +38,35 @@ bool Hitbox::collide_with(Hitbox* other,CollisionMatrix* matrix) const
                 return circle_rect(center(), radius, other->center(), other->half);
 
             return false;
-
     };
+
+    std::vector<int2> Hitbox::FutureCells(const float2& future_position) const
+    {
+        std::vector<int2> new_cells;
+        float2 mn, mx;
+        if (shape == Shape::Rect)
+        {
+            mn = future_position-half;
+            mx = future_position+half;
+        }
+        if (shape == Shape::Circle)
+        {
+            mn = future_position - float2(radius, radius);
+            mx = future_position + float2(radius, radius);
+        }
+        int2 lo = int2(floor(mn));
+        if (lo.x < 0) lo.x = 0;
+        if (lo.y > 0) lo.y = 0;
+        int2 hi = int2(floor(mx));
+
+        for (int i = lo.x; i <= hi.x; i++)
+        {
+            for (int j = lo.y; j <= hi.y; j++)
+            {
+                new_cells.emplace_back(i,j);
+            }
+        }
+        return new_cells;
+
+    }
 }
