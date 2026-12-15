@@ -62,12 +62,11 @@ void Texture::Draw(float4 rect) const
     // source nullptr = toute l'image, dst = où et à quelle taille
 }
 
-void Texture::DrawRegion(float4 src, float4 rect) const
+void Texture::DrawRegion(float4 src, float4 dst) const
 {
-    auto dst = SDL_FRect{rect.x, rect.y, rect.z, rect.w};
+    auto dst_sdl = SDL_FRect{dst.x, dst.y, dst.z, dst.w};
     auto src_sdl = SDL_FRect{src.x, src.y, src.z, src.w};
-    SDL_RenderTexture(renderer->GetRenderer(), tex, &src_sdl, &dst);
-    // Seul le morceau "src" est dessiné
+    SDL_RenderTexture(renderer->GetRenderer(), tex, &src_sdl, &dst_sdl);
 }
 
 void Texture::SetAlpha(Uint8 alpha)
