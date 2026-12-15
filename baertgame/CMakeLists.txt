@@ -49,10 +49,11 @@ if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
             "USE_SHARED_MBEDTLS_LIBRARY OFF"
     )
     if (NOT TARGET MbedTLS::MbedTLS)
-        add_library(mbedtls_bundle INTERFACE)
-        target_link_libraries(mbedtls_bundle INTERFACE mbedtls mbedx509 mbedcrypto)
-        target_include_directories(mbedtls_bundle INTERFACE "${MbedTLS_SOURCE_DIR}/include")
-        add_library(MbedTLS::MbedTLS ALIAS mbedtls_bundle)
+        add_library(MbedTLS::MbedTLS INTERFACE IMPORTED)
+        set_target_properties(MbedTLS::MbedTLS PROPERTIES
+                INTERFACE_LINK_LIBRARIES "mbedtls;mbedx509;mbedcrypto"
+                INTERFACE_INCLUDE_DIRECTORIES "${MbedTLS_SOURCE_DIR}/include"
+        )
     endif ()
     set(DATACHANNEL_TLS_OPT "USE_MBEDTLS ON")
 else ()
