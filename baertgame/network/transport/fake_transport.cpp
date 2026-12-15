@@ -2,12 +2,12 @@
 
 namespace baert
 {
-FakeTransport::FakeTransport(FakeNetwork network, Address self, size_t max_payload)
+FakeTransport::FakeTransport(FakeNetwork &network, Address self, size_t max_payload)
     : network(network), self(self), max_payload(max_payload)
 {
 }
 
-void FakeTransport::Send(Address to, span<const uint8_t> data)
+void FakeTransport::Send(Address to, span<const uint8> data)
 {
     if (data.size() > MaxPayload())
         return;
@@ -29,9 +29,10 @@ void FakeTransport::Send(Address to, span<const uint8_t> data)
 bool FakeTransport::Receive(Packet &out)
 {
     // walks through packets that have arrived by now
-    for (auto it = network.queue.begin(); // start at the beginning of the queue
-        it != network.queue.end() && it->first <= network.now; // iterator didnt reach the end and packet arrives at a moment inferior to the current fake time
-        ++it) // move it to next element of queue
+    for (auto it = network.queue.begin();                       // start at the beginning of the queue
+         it != network.queue.end() && it->first <= network.now; // iterator didnt reach the end and packet arrives at a
+                                                                // moment inferior to the current fake time
+         ++it)                                                  // move it to next element of queue
     {
         // if its not for us
         if (it->second.to != self)
@@ -46,8 +47,8 @@ bool FakeTransport::Receive(Packet &out)
     return false;
 }
 
-size_t FakeTransport::MaxPayload() const
+uintsize FakeTransport::MaxPayload() const
 {
     return max_payload;
 }
-} // baert
+} // namespace baert

@@ -7,6 +7,7 @@ add_library(BaertGame STATIC
         network/transport/asio_udp_transport.cpp
         network/transport/asio_udp_transport.hpp
         network/transport/address.hpp
+        network/transport/address.cpp
         network/transport/fake_transport.cpp
         network/transport/fake_transport.hpp
         physics/hitbox.cpp
@@ -14,6 +15,30 @@ add_library(BaertGame STATIC
         physics/collision_matrix.cpp
         physics/collision_matrix.cpp
         physics/collision_matrix.hpp
+        platform/window.cpp
+        platform/window.hpp
+        graphics/texture.cpp
+        graphics/texture.hpp
+        graphics/sprite_sheet.cpp
+        graphics/sprite_sheet.hpp
+        dev/logging.cpp
+        dev/logging.hpp
+        dev/engine_loggers.cpp
+        dev/engine_loggers.hpp
+        input/input_types.hpp
+        graphics/renderer.cpp
+        graphics/renderer.hpp
+        utils/sdl/sdl_exception.cpp
+        utils/sdl/sdl_exception.hpp
+        network/application/connection.cpp
+        network/application/connection.hpp
+        network/application/delivery.hpp
+        input/input.cpp
+        input/i_input.hpp
+)
+
+target_precompile_headers(BaertGame PUBLIC
+        pch.hpp
 )
 
 target_include_directories(BaertGame PUBLIC
@@ -52,6 +77,10 @@ if (hlslpp_ADDED AND NOT TARGET hlslpp::hlslpp)
     add_library(hlslpp INTERFACE)
     add_library(hlslpp::hlslpp ALIAS hlslpp)
     target_include_directories(hlslpp SYSTEM INTERFACE ${hlslpp_SOURCE_DIR}/include)
+    #a lot of platfoms and compiler dont support simd mode on hlslpp
+    if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64|ARM64" OR APPLE OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        target_compile_definitions(hlslpp INTERFACE HLSLPP_SCALAR)
+    endif ()
 endif ()
 
 CPMAddPackage(
@@ -115,6 +144,8 @@ CPMAddPackage(
         NAME fmt
         VERSION 12.2.1
         URL https://github.com/fmtlib/fmt/releases/download/12.2.1/fmt-12.2.1.zip
+        OPTIONS
+        "FMT_MODULE OFF"
 )
 
 CPMAddPackage(

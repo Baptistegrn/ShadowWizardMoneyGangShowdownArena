@@ -1,0 +1,45 @@
+#pragma once
+
+#include "renderer.hpp"
+
+#include <hlsl++.h>
+#include <SDL3/SDL.h>
+#include <string>
+
+namespace baert
+{
+using namespace hlslpp;
+
+class Texture
+{
+  public:
+    Texture(Renderer *renderer, const std::string &path);
+    ~Texture();
+
+    Texture(const Texture &) = delete;
+    Texture &operator=(const Texture &) = delete;
+
+    Texture(Texture &&other) noexcept;
+    Texture &operator=(Texture &&other) noexcept;
+
+    /// draw texture at point pos.x and pos.y with original size
+    void Draw(float2 pos) const;
+
+    /// draw texture at rect.x rect.y with width rect.z and rect.w
+    void Draw(float4 rect) const;
+
+    /// Draw a source region in texture pixels to a destination rectangle on screen.
+    void DrawRegion(float4 src, float4 dst) const;
+
+    void SetAlpha(Uint8 alpha);
+
+    float GetWidth() const;
+    float GetHeight() const;
+
+  private:
+    Renderer *renderer = nullptr;
+    SDL_Texture *tex = nullptr;
+    float width = 0;
+    float height = 0;
+};
+} // namespace baert

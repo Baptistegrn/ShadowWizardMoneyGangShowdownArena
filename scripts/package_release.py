@@ -13,7 +13,7 @@ ANDROID_SRC_DIR = Path("android-project")
 # assets of the game
 GAME_ASSETS_DIR = Path("game/assets")
 
-#game name
+# game name
 PREFIX = "ShadowWizardMoneyGangShowdown"
 
 STANDARD_PLATFORMS = [
@@ -25,13 +25,14 @@ STANDARD_PLATFORMS = [
     "windows-arm64",
     "ios-arm64",
     # uncomment this if wasm build work
-    #"wasm",
+    # "wasm",
 ]
 
 ANDROID_ABIS = ["armeabi-v7a", "arm64-v8a", "x86", "x86_64"]
 IGNORED_SUFFIXES = {".lib", ".exp", ".pdb", ".a", ".ilk", ".obj", ".o", ".cmake", ".txt", ".json", ".ninja"}
 IGNORED_NAMES = {"Makefile"}
 IGNORED_DIRS = {"CMakeFiles"}
+
 
 @contextmanager
 def log_group(title: str):
@@ -44,9 +45,9 @@ def log_group(title: str):
 
 def is_valid_binary(file: Path, suffix: str | None = None) -> bool:
     if (
-        not file.is_file()
-        or file.name in IGNORED_NAMES
-        or any(part in IGNORED_DIRS for part in file.parts)
+            not file.is_file()
+            or file.name in IGNORED_NAMES
+            or any(part in IGNORED_DIRS for part in file.parts)
     ):
         return False
     return file.suffix == suffix if suffix else file.suffix not in IGNORED_SUFFIXES
@@ -67,8 +68,14 @@ def copy_artifacts(src_dir: Path, dst_dir: Path, suffix: str | None = None) -> N
 
 
 def prepare_standard(platform: str) -> None:
+    src_dir = ARTIFACTS_DIR / f"{PREFIX}-{platform}"
+    if not src_dir.is_dir():
+        return
+
     with log_group(f"Staging {platform}"):
-        copy_artifacts(ARTIFACTS_DIR / f"{PREFIX}-{platform}", STAGE_DIR / platform)
+        dst_dir = STAGE_DIR / platform
+        copy_artifacts(src_dir, dst_dir)
+        copy_tree(GAME_ASSETS_DIR, dst_dir / "assets")
 
 
 def prepare_android() -> None:
@@ -82,7 +89,7 @@ def prepare_android() -> None:
                 ARTIFACTS_DIR / f"{PREFIX}-android-{abi}",
                 android_dst / "app/src/main/jniLibs" / abi,
                 suffix=".so",
-                )
+            )
 
 
 def main() -> None:
