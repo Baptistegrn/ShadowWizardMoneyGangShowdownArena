@@ -12,8 +12,6 @@ add_library(BaertGame STATIC
         platform/window.hpp
         graphics/texture.cpp
         graphics/texture.hpp
-        graphics/sprite_sheet.cpp
-        graphics/sprite_sheet.hpp
         dev/logging.cpp
         dev/logging.hpp
         dev/engine_loggers.cpp
