@@ -2,6 +2,11 @@ name: Build desktop
 
 on:
   workflow_call:
+    inputs:
+      skip_macos:
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -21,6 +26,9 @@ jobs:
             platform: windows-x64
           - runner: windows-11-arm
             platform: windows-arm64
+        exclude:
+          - runner: ${{ inputs.skip_macos && 'macos-15' || '' }}
+          - runner: ${{ inputs.skip_macos && 'macos-15-intel' || '' }}
 
     runs-on: ${{ matrix.runner }}
     name: "${{ matrix.platform }} / release"
@@ -89,5 +97,5 @@ jobs:
         with:
           name: ShadowWizardMoneyGangShowdown-${{ matrix.platform }}
           path: |
-              build/out
+            build/out
           if-no-files-found: error

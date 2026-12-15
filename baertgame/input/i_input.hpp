@@ -11,6 +11,7 @@
 #include <vector>
 
 #define DEFAULT_DEAD_ZONE 0.1f
+#define DEFAULT_MOUSE_DEAD_ZONE 1.0f
 
 namespace baert
 {
@@ -32,6 +33,9 @@ class Input
     // call it only if : not ui used because mouse can be for movement and ui and only if mouse or others are released.
     bool ProcessEvent(const SDL_Event &event);
 
+    // for axis mouses events
+    void UpdateMouseAxis(hlslpp::float2 player_pos, float dead_zone = DEFAULT_MOUSE_DEAD_ZONE);
+
     // default action (hardcoded)
     // todo : make a system for set our actions
     void SetAction();
@@ -39,6 +43,12 @@ class Input
     [[nodiscard]] bool GetAction(const std::string &name) const;
     [[nodiscard]] bool GetActionPressed(const std::string &name) const;
     [[nodiscard]] bool GetActionReleased(const std::string &name) const;
+
+    [[nodiscard]] bool GetAxis(Axis a) const;
+    [[nodiscard]] bool GetAxisPressed(Axis a) const;
+    [[nodiscard]] bool GetAxisReleased(Axis a) const;
+    [[nodiscard]] float GetAxisValue(Axis a) const;
+    [[nodiscard]] hlslpp::float2 GetAxisVector(Axis left, Axis right, Axis up, Axis down, bool normalize = true) const;
 
     void ShowMouse();
     void HideMouse();
@@ -54,6 +64,9 @@ class Input
     ButtonState mouse;
     ButtonState pad;
     ButtonState axis;
+
+    std::vector<float> axis_values;
+    hlslpp::float2 mouse_pos = {0.0f, 0.0f};
 };
 
 } // namespace baert

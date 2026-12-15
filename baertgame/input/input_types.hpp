@@ -72,10 +72,18 @@ enum class Axis : uint8
     ScrollDown,
     ScrollLeft,
     ScrollRight,
+
+    //this event is call based on player pos without click
     MouseUp,
     MouseDown,
     MouseLeft,
     MouseRight,
+
+    //this event is call based on player pos with click
+    MouseClickUp,
+    MouseClickDown,
+    MouseClickLeft,
+    MouseClickRight,
 
     LeftStickUp,
     LeftStickDown,
