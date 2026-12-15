@@ -28,6 +28,19 @@ add_library(BaertGame STATIC
         network/application/delivery.hpp
         input/input.cpp
         input/i_input.hpp
+        network/serialization/writer.cpp
+        network/serialization/writer.hpp
+        network/serialization/reader.cpp
+        network/serialization/reader.hpp
+        network/serialization/serialization_stream.hpp
+        network/serialization/serialize.hpp
+        utils/reflection/field_counting.hpp
+        utils/reflection/as_tuple.hpp
+        utils/reflection/is_x.hpp
+        network/serialization/serialize_hlslpp.hpp
+        network/messages/messages.hpp
+        network/messages/received.hpp
+        #todo : add input headers and source when class are implement
 )
 
 target_precompile_headers(BaertGame PUBLIC
