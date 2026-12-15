@@ -133,11 +133,8 @@ bool ButtonState::Test(int32 index, Query query) const
 }
 
 Input::Input()
-    : keys(ToInt(Keys::Count)),
-      mouse(ToInt(MouseButton::Count)),
-      pad(ToInt(PadButton::Count)),
-      axis(ToInt(Axis::Count)),
-      axis_values(ToInt(Axis::Count), 0.0f)
+    : keys(ToInt(Keys::Count)), mouse(ToInt(MouseButton::Count)), pad(ToInt(PadButton::Count)),
+      axis(ToInt(Axis::Count)), axis_values(ToInt(Axis::Count), 0.0f)
 {
     mouse_pos = GetMouse();
 }
@@ -304,13 +301,13 @@ void Input::UpdateMouseAxis(hlslpp::float2 player_pos, float dead_zone)
     const bool up = dy < -dead_zone;
     const bool down = dy > dead_zone;
 
-    //without click
+    // without click
     SetAxisState(axis, axis_values, Axis::MouseLeft, left, left ? -nx : 0.0f);
     SetAxisState(axis, axis_values, Axis::MouseRight, right, right ? nx : 0.0f);
     SetAxisState(axis, axis_values, Axis::MouseUp, up, up ? -ny : 0.0f);
     SetAxisState(axis, axis_values, Axis::MouseDown, down, down ? ny : 0.0f);
 
-    //with click
+    // with click
     const bool clicking = mouse.Test(ToInt(MouseButton::Left), Query::Held);
     SetAxisState(axis, axis_values, Axis::MouseClickLeft, clicking && left, (clicking && left) ? -nx : 0.0f);
     SetAxisState(axis, axis_values, Axis::MouseClickRight, clicking && right, (clicking && right) ? nx : 0.0f);
@@ -333,23 +330,22 @@ void Input::SetAction()
     move_left.axis = {Axis::LeftStickLeft, Axis::MouseClickLeft};
     actions["move_left"] = move_left;
 
-
-    //exemple how to use move_left :
-    //hlslpp::float2 dir = {0.0f, 0.0f};
+    // exemple how to use move_left :
+    // hlslpp::float2 dir = {0.0f, 0.0f};
     //
-    // if (input.GetAction("mouse_move_left"))
-    //     dir.x -= 1.0f;
+    //  if (input.GetAction("mouse_move_left"))
+    //      dir.x -= 1.0f;
 
-    //exemple with vectors
-    //     hlslpp::float2 move_dir = input.GetAxisVector(
-    //     Axis::MouseClickLeft,
-    //     Axis::MouseClickRight,
-    //     Axis::MouseClickUp,
-    //     Axis::MouseClickDown
-    // );
+    // exemple with vectors
+    //      hlslpp::float2 move_dir = input.GetAxisVector(
+    //      Axis::MouseClickLeft,
+    //      Axis::MouseClickRight,
+    //      Axis::MouseClickUp,
+    //      Axis::MouseClickDown
+    //  );
     //
-    //     player.position.x += move_dir.x * player.speed;
-    //     player.position.y += move_dir.y * player.speed;
+    //      player.position.x += move_dir.x * player.speed;
+    //      player.position.y += move_dir.y * player.speed;
 }
 
 bool Input::Check(const std::string &name, Query query) const

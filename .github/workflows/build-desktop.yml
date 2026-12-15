@@ -12,23 +12,8 @@ jobs:
   build:
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - runner: ubuntu-22.04
-            platform: linux-x64
-          - runner: ubuntu-22.04-arm
-            platform: linux-arm64
-          - runner: macos-15
-            platform: macos-arm64
-          - runner: macos-15-intel
-            platform: macos-x64
-          - runner: windows-latest
-            platform: windows-x64
-          - runner: windows-11-arm
-            platform: windows-arm64
-        exclude:
-          - runner: ${{ inputs.skip_macos && 'macos-15' || '' }}
-          - runner: ${{ inputs.skip_macos && 'macos-15-intel' || '' }}
+      #skip macos on pullrequest
+      matrix: ${{ fromJSON(inputs.skip_macos && '{"include":[{"runner":"ubuntu-22.04","platform":"linux-x64"},{"runner":"ubuntu-22.04-arm","platform":"linux-arm64"},{"runner":"windows-latest","platform":"windows-x64"},{"runner":"windows-11-arm","platform":"windows-arm64"}]}' || '{"include":[{"runner":"ubuntu-22.04","platform":"linux-x64"},{"runner":"ubuntu-22.04-arm","platform":"linux-arm64"},{"runner":"macos-15","platform":"macos-arm64"},{"runner":"macos-15-intel","platform":"macos-x64"},{"runner":"windows-latest","platform":"windows-x64"},{"runner":"windows-11-arm","platform":"windows-arm64"}]}') }}
 
     runs-on: ${{ matrix.runner }}
     name: "${{ matrix.platform }} / release"
