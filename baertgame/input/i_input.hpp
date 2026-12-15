@@ -23,29 +23,29 @@ struct Bindings
     std::vector<Axis> axis;
 };
 
-
 class Input
 {
-public:
+  public:
     Input();
-    //before pollevent to clean state
-    void Update();
-    //call it only if : not ui used because mouse can be for movement and ui and only if mouse or others are released.
+    // before pollevent to clean state
+    void Clean();
+    // call it only if : not ui used because mouse can be for movement and ui and only if mouse or others are released.
     bool ProcessEvent(const SDL_Event &event);
 
     // default action (hardcoded)
-    //todo : make a system for set our actions
+    // todo : make a system for set our actions
     void SetAction();
 
-    [[nodiscard]] bool GetAction(const std::string &name) const ;
-    [[nodiscard]] bool GetActionPressed(const std::string &name)const ;
+    [[nodiscard]] bool GetAction(const std::string &name) const;
+    [[nodiscard]] bool GetActionPressed(const std::string &name) const;
     [[nodiscard]] bool GetActionReleased(const std::string &name) const;
 
     void ShowMouse();
+    void HideMouse();
     void SetMouse(hlslpp::float2 pos);
-    [[nodiscard]] hlslpp::float2  GetMouse()const;
+    [[nodiscard]] hlslpp::float2 GetMouse() const;
 
-private:
+  private:
     [[nodiscard]] bool Check(const std::string &name, Query query) const;
 
     boost::unordered_flat_map<std::string, Bindings> actions;

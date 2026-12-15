@@ -34,7 +34,7 @@ enum class Keys : uint16
     Left = SDL_SCANCODE_LEFT,
     Right = SDL_SCANCODE_RIGHT,
     Count = SDL_SCANCODE_COUNT,
-    //todo: add more macro if necessary
+    // todo: add more macro if necessary
 };
 
 enum class MouseButton : uint8

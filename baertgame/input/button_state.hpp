@@ -9,7 +9,7 @@ namespace baert
 
 class ButtonState
 {
-public:
+  public:
     explicit ButtonState(int count);
 
     void Press(int index);
@@ -20,7 +20,7 @@ public:
 
     void Reset();
 
-private:
+  private:
     std::vector<bool> down;
     std::vector<bool> pressed;
     std::vector<bool> released;

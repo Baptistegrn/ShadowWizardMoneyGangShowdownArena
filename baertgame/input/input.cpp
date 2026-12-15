@@ -12,10 +12,22 @@ namespace baert
 namespace
 {
 
-int32 ToInt(Keys k) { return static_cast<int32>(k); }
-int32 ToInt(MouseButton m) { return static_cast<int32>(m); }
-int32 ToInt(PadButton p) { return static_cast<int32>(p); }
-int32 ToInt(Axis a) { return static_cast<int32>(a); }
+int32 ToInt(Keys k)
+{
+    return static_cast<int32>(k);
+}
+int32 ToInt(MouseButton m)
+{
+    return static_cast<int32>(m);
+}
+int32 ToInt(PadButton p)
+{
+    return static_cast<int32>(p);
+}
+int32 ToInt(Axis a)
+{
+    return static_cast<int32>(a);
+}
 
 float Normalize(int32 value)
 {
@@ -46,14 +58,13 @@ void SetTrigger(ButtonState &state, Axis trigger, float value)
 
 } // namespace
 
-
 ButtonState::ButtonState(int32 count) : down(count, false), pressed(count, false), released(count, false)
 {
 }
 
 void ButtonState::Press(int32 index)
 {
-    //if button event arent implement by sdl
+    // if button event arent implement by sdl
     if (index < 0 || index >= static_cast<int32>(down.size()))
         return;
 
@@ -64,7 +75,7 @@ void ButtonState::Press(int32 index)
 
 void ButtonState::Release(int32 index)
 {
-    //if button event arent implement by sdl
+    // if button event arent implement by sdl
     if (index < 0 || index >= static_cast<int>(down.size()))
         return;
 
@@ -94,10 +105,10 @@ void ButtonState::Reset()
 
 bool ButtonState::Test(int32 index, Query query) const
 {
-    //index give by user action in the setter
+    // index give by user action in the setter
     if (index < 0 || index >= static_cast<int>(down.size()))
     {
-        LOG_WARNING(input_logger,"Invalid button or axis name in bindings");
+        LOG_WARNING(input_logger, "Invalid button or axis name in bindings");
         return false;
     }
     if (query == Query::Pressed)
@@ -108,12 +119,11 @@ bool ButtonState::Test(int32 index, Query query) const
 }
 
 Input::Input()
-    : keys(ToInt(Keys::Count)), mouse(ToInt(MouseButton::Count)), pad(ToInt(PadButton::Count)),
-      axis(ToInt(Axis::Count))
+    : keys(ToInt(Keys::Count)), mouse(ToInt(MouseButton::Count)), pad(ToInt(PadButton::Count)), axis(ToInt(Axis::Count))
 {
 }
 
-void Input::Update()
+void Input::Clean()
 {
     keys.Update();
     mouse.Update();
@@ -128,7 +138,10 @@ bool Input::ProcessEvent(const SDL_Event &event)
 
     if (event.type == SDL_EVENT_WINDOW_FOCUS_LOST)
     {
-        keys.Reset(); mouse.Reset(); pad.Reset(); axis.Reset();
+        keys.Reset();
+        mouse.Reset();
+        pad.Reset();
+        axis.Reset();
         return true;
     }
     if (event.type == SDL_EVENT_KEY_DOWN)
@@ -244,13 +257,13 @@ bool Input::ProcessEvent(const SDL_Event &event)
 
 void Input::SetAction()
 {
-    //exemple here
+    // exemple here
     actions.clear();
     Bindings pause;
     pause.keys = {Keys::Escape};
     pause.pad_buttons = {PadButton::Start};
     actions["pause"] = pause;
-    //todo : add game input
+    // todo : add game input
 }
 
 bool Input::Check(const std::string &name, Query query) const
@@ -264,7 +277,7 @@ bool Input::Check(const std::string &name, Query query) const
 
     const Bindings &bindings = it->second;
 
-    //test for each bindings set if is pressed
+    // test for each bindings set if is pressed
     for (auto k : bindings.keys)
         if (keys.Test(ToInt(k), query))
             return true;
@@ -284,7 +297,6 @@ bool Input::Check(const std::string &name, Query query) const
     return false;
 }
 
-
 bool Input::GetAction(const std::string &name) const
 {
     return Check(name, Query::Held);
@@ -303,13 +315,19 @@ bool Input::GetActionReleased(const std::string &name) const
 void Input::ShowMouse()
 {
     if (!SDL_ShowCursor())
-        LOG_ERROR(input_logger, "SDL_ShowCursor a echoue : {}", SDL_GetError());
+        LOG_ERROR(input_logger, "Cannot show cursor : {}", SDL_GetError());
+}
+
+void Input::HideMouse()
+{
+    if (!SDL_HideCursor())
+        LOG_ERROR(input_logger, "Cannot hide cursor : {}", SDL_GetError());
 }
 
 void Input::SetMouse(hlslpp::float2 pos)
 {
-    //todo : use window class declared
-    //SDL_WarpMouseInWindow(window.GetWindow(), pos.x, pos.y);
+    // todo : use window class declared
+    // SDL_WarpMouseInWindow(window.GetWindow(), pos.x, pos.y);
 }
 
 hlslpp::float2 Input::GetMouse() const
