@@ -3,12 +3,12 @@ name: Build
 on:
   push:
     branches:
-      - main
+      - master
     tags:
       - "v*.*.*"
   pull_request:
     branches:
-      - main
+      - master
 
 #thanks to Clementine Nebut for this idea
 concurrency:
