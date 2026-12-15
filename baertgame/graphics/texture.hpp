@@ -28,8 +28,8 @@ class Texture
     /// draw texture at rect.x rect.y with width rect.z and rect.w
     void Draw(float4 rect) const;
 
-    /// draw texture region src at point rect.x and rect.y with width rect.z and rect.w
-    void DrawRegion(float4 src, float4 rect) const;
+    /// Draw a source region in texture pixels to a destination rectangle on screen.
+    void DrawRegion(float4 src, float4 dst) const;
 
     void SetAlpha(Uint8 alpha);
 
