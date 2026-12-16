@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [ "releases/*" ]
+    branches: [ "master","releases/*" ]
     tags: [ "v*.*.*" ]
   pull_request:
 

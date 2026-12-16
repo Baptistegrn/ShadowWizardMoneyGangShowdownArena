@@ -7,12 +7,13 @@ CPMAddPackage(
 )
 
 add_executable(tests
-        network/transport/address_tests.cpp
+        network/address_tests.cpp
         globals.cpp
         globals.hpp
-        network/transport/udp_transport_tests.cpp
+        network/udp_transport_tests.cpp
         main.cpp
-        network/application/connection_tests.cpp
+        network/connection_tests.cpp
+        network/serialize_tests.cpp
 )
 
 target_link_libraries(tests PRIVATE
