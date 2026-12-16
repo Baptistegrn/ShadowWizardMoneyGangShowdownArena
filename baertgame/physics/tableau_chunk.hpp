@@ -12,7 +12,7 @@ struct TableauChunk
     std::vector<std::vector<Hitbox*>> data;
     int height;
     int width;
-
+    CollisionMatrix collision_matrix;
     TableauChunk(int w, int h) : data(w * h), height(h), width(w) {}
 
     const std::vector<Hitbox*>& GetData(int x, int y) const
@@ -27,6 +27,10 @@ struct TableauChunk
 
     void RemoveData(Hitbox *hb);
     void UpdateCells(Hitbox *hb);
+    vector<Hitbox*> FutureCollisions(Hitbox *hb,float2 future_position);
+
+
+
 };
 
 }

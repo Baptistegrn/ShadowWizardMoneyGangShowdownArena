@@ -17,6 +17,7 @@ CollisionMatrix::CollisionMatrix()
     enable(Layer::Players,Layer::Spells);
     enable(Layer::Players,Layer::Players);
     enable(Layer::Spells,Layer::Walls);
+    enable(Layer::Spells, Layer::Spells);
 }
 void CollisionMatrix::enable(Layer a, Layer b) {
     //enable interactions between layer a and b
@@ -25,7 +26,7 @@ void CollisionMatrix::enable(Layer a, Layer b) {
 }
 
 bool CollisionMatrix::interact_with(Layer a, Layer b) const{
-    return masks[size_t(a)] & masks[size_t(b)];
+    return masks[size_t(a)] & (1u << size_t(b));
 }
 };
 

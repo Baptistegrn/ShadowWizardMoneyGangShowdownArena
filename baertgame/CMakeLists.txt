@@ -1,7 +1,4 @@
 add_library(BaertGame STATIC
-        dummy.cpp
-        dummy.hpp
-        mimalloc_new_delete.cpp
         network/transport/i_transport.hpp
         network/transport/packet.hpp
         network/transport/asio_udp_transport.cpp
