@@ -143,8 +143,6 @@ Input::Input()
     mouse_pos = GetMouse();
 }
 
-
-
 void Input::Clean()
 {
     keys.Update();
@@ -471,5 +469,3 @@ hlslpp::float2 Input::GetMouse() const
 }
 
 } // namespace baert
-
-

@@ -1,19 +1,29 @@
 #pragma once
 
-#include "renderer.hpp"
+#include "baertgame/common.hpp"
 
-#include <hlsl++.h>
 #include <SDL3/SDL.h>
-#include <string>
+#include <expected>
+#include <filesystem>
+#include <hlsl++.h>
 
 namespace baert
 {
 using namespace hlslpp;
+namespace fs = std::filesystem;
+
+class Renderer;
+
+enum class TextureError
+{
+    LoadFailed,
+    QuerySizeFailed // yeah this is possible
+};
 
 class Texture
 {
   public:
-    Texture(Renderer *renderer, const std::string &path);
+    static std::expected<Texture, TextureError> Create(Renderer &renderer, const fs::path &path);
     ~Texture();
 
     Texture(const Texture &) = delete;
@@ -22,24 +32,23 @@ class Texture
     Texture(Texture &&other) noexcept;
     Texture &operator=(Texture &&other) noexcept;
 
-    /// draw texture at point pos.x and pos.y with original size
+    // Draw texture at pos (x, y) with original size
     void Draw(float2 pos) const;
 
-    /// draw texture at rect.x rect.y with width rect.z and rect.w
+    // Draw texture at destination rect (x, y, width, height)
     void Draw(float4 rect) const;
 
-    /// Draw a source region in texture pixels to a destination rectangle on screen.
+    // Draw a source region in texture pixels to a destination rect on screen
     void DrawRegion(float4 src, float4 dst) const;
 
-    void SetAlpha(Uint8 alpha);
-
-    float GetWidth() const;
-    float GetHeight() const;
+    void SetAlpha(uint8 alpha);
+    float2 GetSize() const;
 
   private:
+    Texture(Renderer *renderer, SDL_Texture *tex, float2 size);
+
     Renderer *renderer = nullptr;
     SDL_Texture *tex = nullptr;
-    float width = 0;
-    float height = 0;
+    float2 size = float2(0.0f, 0.0f);
 };
 } // namespace baert
