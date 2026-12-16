@@ -50,3 +50,18 @@ Dans un bus
 - Attaque a distance: Pistolet qui tire pas très loin
 - Compétence: Quand elle reste immobile, y'a une animation comme quoi elle s'asseoit et elle se regen (tout court ou plus vite que enles autres a voir si on fait que ttlm reg)
 - Compétence forte: Deposer des prospectus "civil rights" et ils sont explosif (TODO meilleure idée??)
+
+## Huss Huss Huss (husseur)
+![img.png](.github/husshusshuss.png)
+
+## Prophète d'Allah sans domicile fixe (prophète)
+Pareil mais chauve avec casquette et oeuil droit tout rouge
+
+![muhammad.png](.github/muhammad.png)
+
+## Verity
+### Forme boule
+![verity.png](.github/verity.png)
+- Doit rester en boule et ensuite devient fort en lord verity
+### Vraie forme
+![lordverity.png](.github/lordverity.png)

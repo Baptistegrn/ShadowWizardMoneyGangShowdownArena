@@ -6,24 +6,21 @@ using namespace baert;
 
 namespace
 {
-template <class T>
-vector<uint8> WriteToBytes(T value)
+template <class T> vector<uint8> WriteToBytes(T value)
 {
     auto writer = Writer();
     Serialize(writer, value);
     return writer.buf;
 }
 
-template <class T>
-bool ReadFromBytes(span<const uint8> bytes, T &out)
+template <class T> bool ReadFromBytes(span<const uint8> bytes, T &out)
 {
     auto reader = Reader{.data = bytes};
     Serialize(reader, out);
     return reader.ok;
 }
 
-template <class T>
-T RoundTrip(T value)
+template <class T> T RoundTrip(T value)
 {
     auto bytes = WriteToBytes(value);
     auto result = T{};
@@ -67,11 +64,9 @@ struct Wrapped
 
 namespace baert
 {
-template <>
-struct Serializer<Wrapped>
+template <> struct Serializer<Wrapped>
 {
-    template <Stream S>
-    static void apply(S &s, Wrapped &v)
+    template <Stream S> static void apply(S &s, Wrapped &v)
     {
         auto raw = static_cast<uint32>(v.value);
         s.u32(raw);
