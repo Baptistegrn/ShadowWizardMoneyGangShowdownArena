@@ -66,9 +66,21 @@ jobs:
           key: cpm-${{ matrix.platform }}
           restore-keys: |
             cpm-
+            
+      - name: Install GCC 15
+        run: |
+          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+          sudo apt-get update
+          sudo apt-get install -y gcc-15 g++-15
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get install -y cmake ninja-build
 
       - name: Configure
         env:
+          CC: gcc-15
+          CXX: g++-15
           CPM_SOURCE_CACHE: ${{ github.workspace }}/.cmake-cache/cpm
         run: >
           cmake -S . -B build
