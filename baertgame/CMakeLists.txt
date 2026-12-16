@@ -38,13 +38,16 @@ add_library(BaertGame STATIC
         network/serialization/serialize_hlslpp.hpp
         network/messages/messages.hpp
         network/messages/received.hpp
-        gameplay/world.cpp
-        gameplay/world.hpp
-        gameplay/tick_input.hpp
-        gameplay/entity.cpp
-        gameplay/entity.hpp
-        gameplay/component.cpp
-        gameplay/component.hpp
+        gameplay/core/world.cpp
+        gameplay/core/world.hpp
+        gameplay/core/tick_input.hpp
+        gameplay/core/entity.cpp
+        gameplay/core/entity.hpp
+        gameplay/core/component.cpp
+        gameplay/core/component.hpp
+        gameplay/network/i_replicated_component.cpp
+        gameplay/network/replicated_component.hpp
+        gameplay/network/replicated_component.hpp
         #todo : add input headers and source when class are implement
 )
 
