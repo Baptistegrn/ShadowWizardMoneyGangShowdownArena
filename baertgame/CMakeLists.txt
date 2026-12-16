@@ -55,6 +55,14 @@ add_library(BaertGame STATIC
         gameplay/network/i_replicated_component.cpp
         gameplay/network/replicated_component.hpp
         gameplay/network/replicated_component.hpp
+        network/server/server.cpp
+        network/server/server.hpp
+        network/server/peer.hpp
+        network/server/channel.hpp
+        network/server/server_router.cpp
+        network/server/server_router.hpp
+        gameplay/core/component_registry.cpp
+        gameplay/core/component_registry.hpp
         #todo : add input headers and source when class are implement
 )
 

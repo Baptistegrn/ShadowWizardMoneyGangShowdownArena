@@ -15,7 +15,7 @@ enum class NetRole
     Predicted
 };
 
-class Entity final
+class Entity
 {
     uint32 net_id = 0;
     NetRole role;

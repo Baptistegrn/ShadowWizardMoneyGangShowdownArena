@@ -1,4 +1,5 @@
 #pragma once
+#include "entity.hpp"
 #include "tick_input.hpp"
 #include "baertgame/common.hpp"
 
@@ -7,7 +8,6 @@
 
 namespace baert
 {
-
 class World
 {
   public:
@@ -15,6 +15,9 @@ class World
     static constexpr auto kStep = 1.0f / kSimulationFps;
 
   private:
+    vector<unique_ptr<Entity>> entities;
+    boost::unordered_flat_map<uint32, Entity *> by_id;
+    uint32 next_net_id = 1;
     mt19937 rng;
 
   public:
