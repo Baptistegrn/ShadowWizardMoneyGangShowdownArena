@@ -12,8 +12,8 @@ add_library(BaertGame STATIC
         physics/collision_matrix.cpp
         physics/collision_matrix.cpp
         physics/collision_matrix.hpp
-        physics/tableau_chunk.hpp
-        physics/tableau_chunk.cpp
+        physics/chunk_grid.hpp
+        physics/chunk_grid.cpp
         platform/window.cpp
         platform/window.hpp
         graphics/texture.cpp

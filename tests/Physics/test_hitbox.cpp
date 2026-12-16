@@ -4,7 +4,7 @@
 
 #include "baertgame/physics/collision_matrix.hpp"
 #include "baertgame/physics/hitbox.hpp"
-#include "baertgame/physics/tableau_chunk.hpp"
+#include "baertgame/physics/chunk_grid.hpp"
 
 using namespace baert;
 using namespace hlslpp;
@@ -113,7 +113,7 @@ TEST_CASE("FutureCells", "[collision][hitbox]")
 
 TEST_CASE("TableauChunk::UpdateCells ne duplique pas", "[collision][chunk]")
 {
-    TableauChunk chunk(10, 10);
+    ChunkGrid chunk(10, 10);
     auto hb = Hitbox::CreateRect(float2(1.5f, 1.5f), float2(0.25f, 0.25f));
 
     chunk.UpdateCells(&hb);
@@ -124,7 +124,7 @@ TEST_CASE("TableauChunk::UpdateCells ne duplique pas", "[collision][chunk]")
 
 TEST_CASE("TableauChunk::FutureCollisions", "[collision][chunk]")
 {
-    TableauChunk chunk(10, 10);
+    ChunkGrid chunk(10, 10);
     auto hb = Hitbox::CreateRect(float2(1.5f, 1.5f), float2(0.5f, 0.5f));
     auto other = Hitbox::CreateRect(float2(5.5f, 1.5f), float2(0.5f, 0.5f));
     chunk.UpdateCells(&hb);
