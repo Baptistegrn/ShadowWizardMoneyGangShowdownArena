@@ -10,8 +10,7 @@
 namespace baert
 {
 
-Texture::Texture(Renderer *renderer, SDL_Texture *tex, float2 size)
-    : renderer(renderer), tex(tex), size(size)
+Texture::Texture(Renderer *renderer, SDL_Texture *tex, float2 size) : renderer(renderer), tex(tex), size(size)
 {
 }
 
@@ -51,9 +50,7 @@ Texture::~Texture()
 }
 
 Texture::Texture(Texture &&other) noexcept
-    : renderer(std::exchange(other.renderer, nullptr)),
-      tex(std::exchange(other.tex, nullptr)),
-      size(other.size)
+    : renderer(std::exchange(other.renderer, nullptr)), tex(std::exchange(other.tex, nullptr)), size(other.size)
 {
 }
 

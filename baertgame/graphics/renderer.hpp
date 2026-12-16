@@ -15,7 +15,7 @@ class Renderer
     SDL_Renderer *renderer = nullptr;
     AssetManager asset_manager;
 
-public:
+  public:
     Renderer(const Window &window);
     ~Renderer();
 

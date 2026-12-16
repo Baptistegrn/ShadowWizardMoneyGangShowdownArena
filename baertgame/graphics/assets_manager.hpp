@@ -25,7 +25,7 @@ enum class AssetError
 
 class AssetManager
 {
-public:
+  public:
     explicit AssetManager(Renderer &renderer);
     ~AssetManager() = default;
 
@@ -38,8 +38,8 @@ public:
     std::expected<Texture *, AssetError> GetTexture(std::string_view name);
     std::expected<const Texture *, AssetError> GetTexture(std::string_view name) const;
 
-private:
-    //todo : move function is
+  private:
+    // todo : move function is
     static bool IsImage(const fs::path &path);
     static bool IsImage(const fs::directory_entry &entry);
     static bool IsSound(const fs::path &path);

@@ -17,12 +17,12 @@ class Renderer;
 enum class TextureError
 {
     LoadFailed,
-    QuerySizeFailed //yeah this is possible
+    QuerySizeFailed // yeah this is possible
 };
 
 class Texture
 {
-public:
+  public:
     static std::expected<Texture, TextureError> Create(Renderer &renderer, const fs::path &path);
     ~Texture();
 
@@ -44,7 +44,7 @@ public:
     void SetAlpha(uint8 alpha);
     float2 GetSize() const;
 
-private:
+  private:
     Texture(Renderer *renderer, SDL_Texture *tex, float2 size);
 
     Renderer *renderer = nullptr;

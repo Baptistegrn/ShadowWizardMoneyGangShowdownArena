@@ -12,7 +12,7 @@ namespace baert
 {
 namespace
 {
-//todo : move function
+// todo : move function
 std::string ToLower(std::string_view str)
 {
     std::string result(str);
@@ -28,7 +28,7 @@ AssetManager::AssetManager(Renderer &renderer) : renderer(renderer)
 {
 }
 
-//todo : move function Is...
+// todo : move function Is...
 bool AssetManager::IsImage(const fs::path &path)
 {
     const std::string ext = ToLower(path.extension().string());
@@ -66,7 +66,7 @@ std::expected<int32, AssetError> AssetManager::LoadFolder(const fs::path &folder
         return std::unexpected(AssetError::NotADirectory);
     }
 
-    //can open directory in protected
+    // can open directory in protected
     constexpr auto options = fs::directory_options::skip_permission_denied;
 
     fs::recursive_directory_iterator it(folder, options, ec);
@@ -105,7 +105,8 @@ std::expected<int32, AssetError> AssetManager::LoadFolder(const fs::path &folder
             auto [map_it, inserted] = textures.insert_or_assign(std::move(key), std::move(*tex_result));
             if (!inserted)
             {
-                LOG_WARNING(assets_logger, "Duplicate texture key {}, overwritten by {}", map_it->first, entry.path().string());
+                LOG_WARNING(assets_logger, "Duplicate texture key {}, overwritten by {}", map_it->first,
+                            entry.path().string());
             }
 
             ++loaded_count;
