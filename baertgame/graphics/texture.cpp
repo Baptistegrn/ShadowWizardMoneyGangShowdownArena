@@ -1,86 +1,117 @@
+#include "baertgame/pch.hpp"
 #include "texture.hpp"
 
-#include <stdexcept>
-#include <utility> // std::exchange
+#include "baertgame/dev/engine_loggers.hpp"
+#include "renderer.hpp"
+
 #include <SDL3_image/SDL_image.h>
+#include <utility>
+
 namespace baert
 {
 
-Texture::Texture(Renderer *renderer, const std::string &path) : renderer(renderer)
-
+Texture::Texture(Renderer *renderer, SDL_Texture *tex, float2 size)
+    : renderer(renderer), tex(tex), size(size)
 {
-    tex = IMG_LoadTexture(renderer->GetRenderer(), path.c_str());
-    // Charge l'image et crée la texture GPU en un seul appel
+}
+
+std::expected<Texture, TextureError> Texture::Create(Renderer &renderer, const fs::path &path)
+{
+    SDL_Renderer *sdl_renderer = renderer.GetRenderer();
+
+    const std::string path_str = path.string();
+    SDL_Texture *tex = IMG_LoadTexture(sdl_renderer, path_str.c_str());
     if (!tex)
-        throw std::runtime_error("IMG_LoadTexture (" + path + "): " + SDL_GetError());
+    {
+        LOG_WARNING(assets_logger, "Failed to load texture {}: {}", path_str, SDL_GetError());
+        return std::unexpected(TextureError::LoadFailed);
+    }
 
-    SDL_GetTextureSize(tex, &width, &height);
+    float width = 0.0f;
+    float height = 0.0f;
+    if (!SDL_GetTextureSize(tex, &width, &height))
+    {
+        LOG_WARNING(assets_logger, "Failed to get texture size for {}: {}", path_str, SDL_GetError());
+        SDL_DestroyTexture(tex);
+        return std::unexpected(TextureError::QuerySizeFailed);
+    }
 
-    SDL_SetTextureScaleMode(tex, SDL_SCALEMODE_NEAREST);
-    // Pixel art net. SDL_SCALEMODE_LINEAR pour du lissé
+    if (!SDL_SetTextureScaleMode(tex, SDL_SCALEMODE_NEAREST))
+    {
+        LOG_WARNING(assets_logger, "Failed to set nearest scale mode for {}: {}", path_str, SDL_GetError());
+    }
+
+    return Texture(&renderer, tex, float2(width, height));
 }
 
 Texture::~Texture()
 {
     if (tex)
         SDL_DestroyTexture(tex);
-    // Le renderer appartient à window : on n'y touche pas
 }
 
 Texture::Texture(Texture &&other) noexcept
-    : renderer(other.renderer), tex(std::exchange(other.tex, nullptr)), width(other.width), height(other.height)
-// std::exchange renvoie l'ancienne valeur et met nullptr dans other :
-// son destructeur ne détruira rien
+    : renderer(std::exchange(other.renderer, nullptr)),
+      tex(std::exchange(other.tex, nullptr)),
+      size(other.size)
 {
 }
 
 Texture &Texture::operator=(Texture &&other) noexcept
 {
     if (this != &other)
-    // Protection contre l'auto-affectation
     {
         if (tex)
-            SDL_DestroyTexture(tex); // On libère l'ancienne
+            SDL_DestroyTexture(tex);
 
-        renderer = other.renderer;
+        renderer = std::exchange(other.renderer, nullptr);
         tex = std::exchange(other.tex, nullptr);
-        width = other.width;
-        height = other.height;
+        size = other.size;
     }
     return *this;
 }
 
 void Texture::Draw(float2 pos) const
 {
-    Draw(float4(pos.x, pos.y, width, height));
+    Draw(float4(pos.x, pos.y, size.x, size.y));
 }
 
 void Texture::Draw(float4 rect) const
 {
-    auto dst = SDL_FRect{rect.x, rect.y, rect.z, rect.w};
-    SDL_RenderTexture(renderer->GetRenderer(), tex, nullptr, &dst);
-    // source nullptr = toute l'image, dst = où et à quelle taille
+    if (!tex || !renderer)
+        return;
+
+    const SDL_FRect dst{rect.x, rect.y, rect.z, rect.w};
+    if (!SDL_RenderTexture(renderer->GetRenderer(), tex, nullptr, &dst))
+    {
+        LOG_WARNING(assets_logger, "Failed to draw texture: {}", SDL_GetError());
+    }
 }
 
 void Texture::DrawRegion(float4 src, float4 dst) const
 {
-    auto dst_sdl = SDL_FRect{dst.x, dst.y, dst.z, dst.w};
-    auto src_sdl = SDL_FRect{src.x, src.y, src.z, src.w};
-    SDL_RenderTexture(renderer->GetRenderer(), tex, &src_sdl, &dst_sdl);
+    if (!tex || !renderer)
+        return;
+
+    const SDL_FRect src_sdl{src.x, src.y, src.z, src.w};
+    const SDL_FRect dst_sdl{dst.x, dst.y, dst.z, dst.w};
+    if (!SDL_RenderTexture(renderer->GetRenderer(), tex, &src_sdl, &dst_sdl))
+    {
+        LOG_WARNING(assets_logger, "Failed to draw texture region: {}", SDL_GetError());
+    }
 }
 
-void Texture::SetAlpha(Uint8 alpha)
+void Texture::SetAlpha(uint8 alpha)
 {
-    SDL_SetTextureAlphaMod(tex, alpha);
-    // 0 = invisible, 255 = opaque
+    if (tex && !SDL_SetTextureAlphaMod(tex, alpha))
+    {
+        LOG_WARNING(assets_logger, "Failed to set texture alpha: {}", SDL_GetError());
+    }
 }
-float Texture::GetWidth() const
+
+float2 Texture::GetSize() const
 {
-    return width;
-}
-float Texture::GetHeight() const
-{
-    return height;
+    return size;
 }
 
 } // namespace baert
