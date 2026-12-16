@@ -10,17 +10,17 @@ namespace baert
 
 class World
 {
-public:
+  public:
     static constexpr auto kSimulationFps = 60.0f;
     static constexpr auto kStep = 1.0f / kSimulationFps;
-private:
+
+  private:
     mt19937 rng;
 
-public:
+  public:
     explicit World(uint32 seed);
 
-    void Tick(const TickInput& input);
+    void Tick(const TickInput &input);
 };
 
 } // namespace baert
-

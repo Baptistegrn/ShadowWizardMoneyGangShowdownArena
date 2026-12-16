@@ -17,17 +17,17 @@ uint32 Entity::GetNetId() const
 }
 void Entity::BeginPlay()
 {
-    for (const auto& component : components)
+    for (const auto &component : components)
         component.second->BeginPlay();
 }
 void Entity::Tick(float delta)
 {
-    for (const auto& component : components)
+    for (const auto &component : components)
         component.second->Tick(delta);
 }
 void Entity::EndPlay()
 {
-    for (const auto& component : components)
+    for (const auto &component : components)
         component.second->EndPlay();
 }
-} // baert
+} // namespace baert

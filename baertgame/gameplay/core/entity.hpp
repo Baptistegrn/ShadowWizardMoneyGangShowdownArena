@@ -20,8 +20,9 @@ class Entity final
     uint32 net_id = 0;
     NetRole role;
     boost::unordered_flat_map<type_index, unique_ptr<Component>> components;
-public:
-    template <class T> T* Get();
+
+  public:
+    template <class T> T *Get();
     template <class T, class... Args> T *Add(Args &&...args);
 
     NetRole GetRole() const;
@@ -35,14 +36,13 @@ public:
 
 template <class T> T *Entity::Get()
 {
-    if (auto it = components.find(typeid(T));
-        it != components.end())
+    if (auto it = components.find(typeid(T)); it != components.end())
     {
-        return dynamic_cast<T*>(it->second.get()); // never null
+        return dynamic_cast<T *>(it->second.get()); // never null
     }
     return nullptr;
 }
-template <class T, class... Args> T* Entity::Add(Args &&...args)
+template <class T, class... Args> T *Entity::Add(Args &&...args)
 {
     static_assert(is_base_of_v<Component, T>, "T must be a component");
 
@@ -59,4 +59,3 @@ template <class T, class... Args> T* Entity::Add(Args &&...args)
     return components.find(typeid(T))->second.get();
 }
 } // namespace baert
-

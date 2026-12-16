@@ -17,4 +17,4 @@ struct TickInput
 {
     vector<PlayerInput> player_inputs;
 };
-}
+} // namespace baert

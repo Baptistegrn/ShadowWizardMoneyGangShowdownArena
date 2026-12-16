@@ -2,4 +2,4 @@
 
 namespace baert
 {
-} // baert
+} // namespace baert

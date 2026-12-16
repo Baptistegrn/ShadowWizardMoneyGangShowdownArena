@@ -7,7 +7,7 @@ class Entity;
 
 struct Component
 {
-    Entity* owner = nullptr;
+    Entity *owner = nullptr;
     virtual ~Component() = default;
 
     virtual void BeginPlay();

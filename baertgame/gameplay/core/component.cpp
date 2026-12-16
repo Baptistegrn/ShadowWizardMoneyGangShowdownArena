@@ -13,4 +13,4 @@ void Component::Tick(float delta)
 void Component::EndPlay()
 {
 }
-} // baert
+} // namespace baert
