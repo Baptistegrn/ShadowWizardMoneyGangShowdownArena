@@ -1,5 +1,5 @@
 #pragma once
-#include "../tick_input.hpp"
+#include "tick_input.hpp"
 #include "baertgame/common.hpp"
 
 #include <random>
