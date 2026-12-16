@@ -14,7 +14,7 @@ add_executable(tests
         main.cpp
         network/connection_tests.cpp
         network/serialize_tests.cpp
-        Physics/test_hitbox.cpp
+        physics/test_hitbox.cpp
 )
 
 target_link_libraries(tests PRIVATE
