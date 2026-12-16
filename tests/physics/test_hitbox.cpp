@@ -11,23 +11,22 @@ using namespace hlslpp;
 
 namespace
 {
-bool HasCell(const auto& cells, int x, int y)
+bool HasCell(const auto &cells, int x, int y)
 {
-    return std::any_of(cells.begin(), cells.end(), [&](const int2& c) {
-        return static_cast<int>(c.x) == x && static_cast<int>(c.y) == y;
-    });
+    return std::any_of(cells.begin(), cells.end(),
+                       [&](const int2 &c) { return static_cast<int>(c.x) == x && static_cast<int>(c.y) == y; });
 }
-}
+} // namespace
 
 TEST_CASE("CollisionMatrix respecte le tableau", "[collision][matrix]")
 {
     CollisionMatrix m;
     const bool expected[4][4] = {
         // Walls Players Spells Void
-        {false, true,  true,  false}, // Walls
-        {true,  true,  true,  true }, // Players
-        {true,  true,  true,  false}, // Spells
-        {false, true,  false, false}, // Void
+        {false, true, true, false},  // Walls
+        {true, true, true, true},    // Players
+        {true, true, true, false},   // Spells
+        {false, true, false, false}, // Void
     };
 
     for (int a = 0; a < 4; a++)

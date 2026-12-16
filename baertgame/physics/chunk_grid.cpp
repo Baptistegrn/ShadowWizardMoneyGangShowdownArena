@@ -32,19 +32,21 @@ void ChunkGrid::UpdateCells(Hitbox *hb)
     hb->UpdateCells(where_to_put);
 }
 
-vector<Hitbox*> ChunkGrid::FutureCollisions(Hitbox* hb,float2 future_position)
+vector<Hitbox *> ChunkGrid::FutureCollisions(Hitbox *hb, float2 future_position)
 {
     vector<int2> cells_to_check = hb->FutureCells(future_position);
-    vector<Hitbox*> collisions;
+    vector<Hitbox *> collisions;
     for (const int2 &cell : cells_to_check)
     {
-        vector<Hitbox*>hitboxes_in_cell = GetData(cell.x,cell.y);
-        for (Hitbox* other : hitboxes_in_cell)
+        vector<Hitbox *> hitboxes_in_cell = GetData(cell.x, cell.y);
+        for (Hitbox *other : hitboxes_in_cell)
         {
-            if (cell.x >= width || cell.y >= height) continue;
-            if (other!=hb)
+            if (cell.x >= width || cell.y >= height)
+                continue;
+            if (other != hb)
             {
-                if (find(collisions.begin(), collisions.end(), other) == collisions.end() && hb->CollideAt(future_position, other, &collision_matrix))
+                if (find(collisions.begin(), collisions.end(), other) == collisions.end() &&
+                    hb->CollideAt(future_position, other, &collision_matrix))
                 {
                     collisions.push_back(other);
                 }
@@ -54,4 +56,4 @@ vector<Hitbox*> ChunkGrid::FutureCollisions(Hitbox* hb,float2 future_position)
     return collisions;
 }
 
-}
+} // namespace baert
