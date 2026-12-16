@@ -12,7 +12,7 @@ Le sprite de base de mage mais avec des grosses croix de con
 ## Ainara (rogue)
 TODO mettre vraie apparence
 
-![img.png](img.png)
+![img.png](.github/ainara.png)
 - Pas beaucoup de PV ni de corp a corps
 - Homme (biologiquement)
 - Passif: se deplace vite (grace a la meth)
@@ -42,7 +42,7 @@ L'homme en personne
 ## Rosa Parks (tank)
 Dans un bus
 
-![img_1.png](img_1.png)
+![img_1.png](.github/rosaparks.png)
 
 - PV fort, deplaccement lent, pas de corps a corps (elle écrase a la place)
 - Femme
