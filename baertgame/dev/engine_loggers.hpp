@@ -3,6 +3,7 @@
 
 namespace baert
 {
+extern quill::Logger *gameplay_logger;
 extern quill::Logger *network_logger;
 extern quill::Logger *physics_logger;
 extern quill::Logger *graphics_logger;

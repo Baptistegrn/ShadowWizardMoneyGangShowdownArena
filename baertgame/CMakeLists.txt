@@ -41,6 +41,10 @@ add_library(BaertGame STATIC
         gameplay/world.cpp
         gameplay/world.hpp
         gameplay/tick_input.hpp
+        gameplay/entity.cpp
+        gameplay/entity.hpp
+        gameplay/component.cpp
+        gameplay/component.hpp
         #todo : add input headers and source when class are implement
 )
 
