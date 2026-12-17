@@ -12,13 +12,15 @@ Il y a différents modes de jeux, FFA ou capture du drapeau.
 - Transport au choix (UDP sur natif, WebRTC pour web)
 - Envoi des inputs des clients au serveur
 - Broadcast de snapshots (serialization delta si possible)
+- Réconciliation entre monde du client et snapshots du serveur
+- Anticheat basique
 ## Rendu graphique
 - Sprites joueurs qui peuvent regarder dans les 8 directions
 - Animations deplacements, attaques corps a corps, attaque distance
 ## Physique
 - Marche avec formes de hitbox de base, rectangles, spheres, ellipses
 - Ne ralentit pas trop le jeu, le laisse tourner a 60 FPS
-- Pensé pour un nombre d'objet relativement petit $(< 1000)$
+- Pensée pour un nombre d'objet relativement petit $(< 1000)$
 ## Lobbys
 - Possibilité de mettre un mot de passe
 - Possibilité d'utiliser une carte custom
