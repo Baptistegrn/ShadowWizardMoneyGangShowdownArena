@@ -5,6 +5,7 @@
 #include "baertgame/gameplay/network/replication_registry.hpp"
 #include "baertgame/network/serialization/reader.hpp"
 #include "baertgame/network/serialization/writer.hpp"
+#include "boost/unordered/unordered_flat_set.hpp"
 
 #include <random>
 #include <span>
@@ -27,9 +28,13 @@ class World
     explicit World(uint32 seed);
 
     void Tick(const TickInput &input);
+
+    Entity* Create();
+    Entity* GetOrCreateByNetId(uint32 id);
 private:
     void WriteSnapshotBody(Writer& writer);
     void ApplySnapshotBody(Reader& reader, const ReplicationRegistry& registry);
+    void DeleteEntitiesNotIn(const boost::unordered_flat_set<uint32>& id_set);
 };
 
 } // namespace baert

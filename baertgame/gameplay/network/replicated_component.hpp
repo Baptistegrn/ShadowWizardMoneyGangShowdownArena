@@ -6,14 +6,14 @@ namespace baert
 template <typename Derived> struct Replicated : IReplicatedComponent
 {
     uint32 NetTypeId() const override;
-    void WriteState(Writer &writer) override;
+    void WriteState(Writer &writer) const override;
     void ReadState(Reader &reader) override;
 };
 template <typename Derived> uint32 Replicated<Derived>::NetTypeId() const
 {
     return Derived::kNetTypeId;
 }
-template <typename Derived> void Replicated<Derived>::WriteState(Writer &writer)
+template <typename Derived> void Replicated<Derived>::WriteState(Writer &writer) const
 {
     static_cast<Derived *>(this)->Fields(writer);
 }

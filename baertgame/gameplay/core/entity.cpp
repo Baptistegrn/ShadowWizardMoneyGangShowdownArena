@@ -4,6 +4,15 @@
 
 namespace baert
 {
+IReplicatedComponent *Entity::FindReplicated(uint32 id)
+{
+    IReplicatedComponent* component = nullptr;
+    ForEach<IReplicatedComponent>([&](IReplicatedComponent& c) {
+        if (c.NetTypeId() == id)
+            component = &c;
+    });
+    return component;
+}
 bool Entity::Replicates() const
 {
     return replicates;

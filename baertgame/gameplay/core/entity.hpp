@@ -3,6 +3,7 @@
 #include "baertgame/common.hpp"
 #include "baertgame/dev/engine_loggers.hpp"
 #include "baertgame/gameplay/network/i_replicated_component.hpp"
+#include "boost/container/detail/block_list.hpp"
 
 #include <sys/syslog.h>
 
@@ -18,16 +19,18 @@ enum class NetRole
 
 class Entity
 {
-    boost::unordered_flat_map<type_index, unique_ptr<Component>> components;
-    bool replicates = false; // any component replicates
-  public:
+    boost::unordered_flat_map<type_index, unique_ptr<Component>> components; // no map for replicated types so cache behaviour is better
+    bool replicates = false;
+public:
     uint32 net_id = 0;
     NetRole role;
 
     template <class T> T *Get();
-    template <class T, class... Args> T *Add(Args &&...args);
+    IReplicatedComponent* FindReplicated(uint32 id);
+    template <class T, class... Args> T *Emplace(Args &&...args);
+    template <class T> T* Add(unique_ptr<T>&& component);
 
-    template<class Fn, class T = Component> void ForEach(Fn &&fn);
+    template<class T = Component, class Fn> void ForEach(Fn &&fn);
 
     bool Replicates() const;
     bool HasAuthority() const;
@@ -45,7 +48,7 @@ template <class T> T *Entity::Get()
     }
     return nullptr;
 }
-template <class T, class... Args> T *Entity::Add(Args &&...args)
+template <class T, class... Args> T *Entity::Emplace(Args &&...args)
 {
     static_assert(is_base_of_v<Component, T>, "T must be a component");
 
@@ -54,7 +57,7 @@ template <class T, class... Args> T *Entity::Add(Args &&...args)
 
     if (components.contains(typeid(T)))
     {
-        LOG_ERROR(gameplay_logger, "Tried to add a {} component to an entity which already had one", typeid(T).name());
+        LOG_ERROR(gameplay_logger, "Tried to emplace a {} component to an entity which already had one", typeid(T).name());
         return nullptr;
     }
 
@@ -64,7 +67,18 @@ template <class T, class... Args> T *Entity::Add(Args &&...args)
 
     return components.find(typeid(T))->second.get();
 }
-template <class Fn, class T> void Entity::ForEach(Fn &&fn)
+template <class T> T *Entity::Add(unique_ptr<T> &&component)
+{
+    if constexpr (is_base_of_v<IReplicatedComponent, T>)
+        replicates = true;
+    if (components.contains(typeid(T)))
+    {
+        LOG_ERROR(gameplay_logger, "Tried to add a {} component to an entity which already had one", typeid(T).name());
+        return nullptr;
+    }
+    components[typeid(T)] = std::move(component);
+}
+template <class T, class Fn> void Entity::ForEach(Fn &&fn)
 {
     for (auto& [_, component] : components)
         if (auto p = dynamic_cast<T *>(component.get()))
