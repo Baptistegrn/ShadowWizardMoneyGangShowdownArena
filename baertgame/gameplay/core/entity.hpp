@@ -3,8 +3,6 @@
 #include "baertgame/common.hpp"
 #include "baertgame/dev/engine_loggers.hpp"
 
-#include <sys/syslog.h>
-
 namespace baert
 {
 
