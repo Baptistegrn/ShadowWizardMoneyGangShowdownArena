@@ -70,42 +70,42 @@ target_include_directories(BaertGame PUBLIC
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 
 #openssl arent on ios use MbedTLS backend for libdatachannel
-if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
-    CPMAddPackage(
-            NAME MbedTLS
-            GITHUB_REPOSITORY Mbed-TLS/mbedtls
-            GIT_TAG v3.6.3
-            GIT_SHALLOW TRUE
-            OPTIONS
-            "ENABLE_TESTING OFF"
-            "ENABLE_PROGRAMS OFF"
-            "USE_STATIC_MBEDTLS_LIBRARY ON"
-            "USE_SHARED_MBEDTLS_LIBRARY OFF"
-    )
-    if (NOT TARGET MbedTLS::MbedTLS)
-        add_library(MbedTLS::MbedTLS INTERFACE IMPORTED)
-        set_target_properties(MbedTLS::MbedTLS PROPERTIES
-                INTERFACE_LINK_LIBRARIES "mbedtls;mbedx509;mbedcrypto"
-                INTERFACE_INCLUDE_DIRECTORIES "${MbedTLS_SOURCE_DIR}/include"
-        )
-    endif ()
-    set(DATACHANNEL_TLS_OPT "USE_MBEDTLS ON")
-else ()
-    set(DATACHANNEL_TLS_OPT "USE_MBEDTLS OFF")
-endif ()
-
-CPMAddPackage(
-        NAME libdatachannel
-        GITHUB_REPOSITORY paullouisageneau/libdatachannel
-        GIT_TAG v0.25.0
-        GIT_SHALLOW TRUE
-        GIT_PROGRESS TRUE
-        OPTIONS
-        "NO_TESTS ON"
-        "NO_EXAMPLES ON"
-        "NO_MEDIA ON"
-        "${DATACHANNEL_TLS_OPT}"
-)
+#if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
+#    CPMAddPackage(
+#            NAME MbedTLS
+#            GITHUB_REPOSITORY Mbed-TLS/mbedtls
+#            GIT_TAG v3.6.3
+#            GIT_SHALLOW TRUE
+#            OPTIONS
+#            "ENABLE_TESTING OFF"
+#            "ENABLE_PROGRAMS OFF"
+#            "USE_STATIC_MBEDTLS_LIBRARY ON"
+#            "USE_SHARED_MBEDTLS_LIBRARY OFF"
+#    )
+#    if (NOT TARGET MbedTLS::MbedTLS)
+#        add_library(MbedTLS::MbedTLS INTERFACE IMPORTED)
+#        set_target_properties(MbedTLS::MbedTLS PROPERTIES
+#                INTERFACE_LINK_LIBRARIES "mbedtls;mbedx509;mbedcrypto"
+#                INTERFACE_INCLUDE_DIRECTORIES "${MbedTLS_SOURCE_DIR}/include"
+#        )
+#    endif ()
+#    set(DATACHANNEL_TLS_OPT "USE_MBEDTLS ON")
+#else ()
+#    set(DATACHANNEL_TLS_OPT "USE_MBEDTLS OFF")
+#endif ()
+#
+#CPMAddPackage(
+#        NAME libdatachannel
+#        GITHUB_REPOSITORY paullouisageneau/libdatachannel
+#        GIT_TAG v0.25.0
+#        GIT_SHALLOW TRUE
+#        GIT_PROGRESS TRUE
+#        OPTIONS
+#        "NO_TESTS ON"
+#        "NO_EXAMPLES ON"
+#        "NO_MEDIA ON"
+#        "${DATACHANNEL_TLS_OPT}"
+#)
 
 CPMAddPackage(
         NAME hlslpp
@@ -200,10 +200,6 @@ target_link_libraries(BaertGame PUBLIC
         SDL3::SDL3-static
         SDL3_image::SDL3_image-static
         SDL3_mixer::SDL3_mixer-static
-        #        Diligent-BuildSettings
-        #        Diligent-Common
-        #        Diligent-BasicPlatform
-        #        Diligent-GraphicsTools
         Boost::unordered
         Boost::asio
         fmt::fmt
