@@ -1,19 +1,16 @@
 #include "entity.hpp"
 
+#include "baertgame/gameplay/network/i_replicated_component.hpp"
+
 namespace baert
 {
-
-NetRole Entity::GetRole() const
+bool Entity::Replicates() const
 {
-    return role;
+    return replicates;
 }
 bool Entity::HasAuthority() const
 {
-    return GetRole() == NetRole::Authority;
-}
-uint32 Entity::GetNetId() const
-{
-    return net_id;
+    return role == NetRole::Authority;
 }
 void Entity::BeginPlay()
 {

@@ -5,11 +5,11 @@ namespace baert
 {
 template <typename Derived> struct Replicated : IReplicatedComponent
 {
-    uint16 NetTypeId() const override;
+    uint32 NetTypeId() const override;
     void WriteState(Writer &writer) override;
     void ReadState(Reader &reader) override;
 };
-template <typename Derived> uint16 Replicated<Derived>::NetTypeId() const
+template <typename Derived> uint32 Replicated<Derived>::NetTypeId() const
 {
     return Derived::kNetTypeId;
 }

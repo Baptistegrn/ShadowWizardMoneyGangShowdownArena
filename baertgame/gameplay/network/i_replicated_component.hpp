@@ -9,7 +9,7 @@ namespace baert
 struct IReplicatedComponent : Component
 {
     // cant be typeid as it isnt stable accross compilers
-    virtual uint16 NetTypeId() const = 0;
+    virtual uint32 NetTypeId() const = 0;
     virtual void WriteState(Writer &writer) = 0;
     virtual void ReadState(Reader &reader) = 0;
 };

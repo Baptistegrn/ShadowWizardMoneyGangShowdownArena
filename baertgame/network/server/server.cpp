@@ -28,7 +28,8 @@ void Server::OnMessage(Peer &peer, span<const uint8> message)
 {
     if (message.empty())
     {
-        LOG_WARNING(network_logger, "Received empty message from player ID {}", peer.player_id);
+        // todo find why it collides with LOG_WARNING from syslog.h
+        QUILL_LOG_WARNING(network_logger, "Received empty message from player ID {}", peer.player_id);
         return;
     }
 

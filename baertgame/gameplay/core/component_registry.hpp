@@ -5,7 +5,7 @@ namespace baert
 
 class ComponentRegistry
 {
-    unordered
+    
 };
 
 } // namespace baert

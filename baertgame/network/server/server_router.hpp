@@ -2,6 +2,7 @@
 #include "baertgame/common.hpp"
 #include "baertgame/network/serialization/reader.hpp"
 #include "baertgame/network/serialization/serialize.hpp"
+#include "baertgame/dev/engine_loggers.hpp"
 
 namespace baert
 {
@@ -19,9 +20,15 @@ public:
 };
 template <typename T, typename Fn> void ServerRouter::On(Fn &&fn)
 {
+    constexpr auto id = T::kNetTypeId;
+    if (handlers.contains(id))
+    {
+        LOG_ERROR(network_logger, "Net type ID collision with {}, message will be ignored", id);
+        return;
+    }
     handlers[T::kType] = [fn](uint32 sender, Reader &reader) {
         auto msg = T{};
-        Serialize(reader, msg);
+        msg.Fields(reader);
         fn(sender, msg);
     };
 }

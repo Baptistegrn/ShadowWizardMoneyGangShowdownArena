@@ -7,7 +7,7 @@ namespace baert
 void ServerRouter::Dispatch(uint32 sender, span<const uint8> body)
 {
     auto reader = Reader(body);
-    auto type = uint16(0);
+    auto type = uint32(0);
     Serialize(reader, type);
 
     auto it = handlers.find(type);

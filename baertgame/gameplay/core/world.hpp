@@ -2,6 +2,9 @@
 #include "entity.hpp"
 #include "tick_input.hpp"
 #include "baertgame/common.hpp"
+#include "baertgame/gameplay/network/replication_registry.hpp"
+#include "baertgame/network/serialization/reader.hpp"
+#include "baertgame/network/serialization/writer.hpp"
 
 #include <random>
 #include <span>
@@ -24,6 +27,9 @@ class World
     explicit World(uint32 seed);
 
     void Tick(const TickInput &input);
+private:
+    void WriteSnapshotBody(Writer& writer);
+    void ApplySnapshotBody(Reader& reader, const ReplicationRegistry& registry);
 };
 
 } // namespace baert

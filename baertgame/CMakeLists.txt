@@ -43,8 +43,6 @@ add_library(BaertGame STATIC
         utils/reflection/as_tuple.hpp
         utils/reflection/is_x.hpp
         network/serialization/serialize_hlslpp.hpp
-        network/messages/messages.hpp
-        network/messages/received.hpp
         gameplay/core/world.cpp
         gameplay/core/world.hpp
         gameplay/core/tick_input.hpp
@@ -63,6 +61,11 @@ add_library(BaertGame STATIC
         network/server/server_router.hpp
         gameplay/core/component_registry.cpp
         gameplay/core/component_registry.hpp
+        utils/hashing/fnv1a.hpp
+        gameplay/network/net_type.hpp
+        gameplay/components/transform.hpp
+        gameplay/network/replication_registry.cpp
+        gameplay/network/replication_registry.hpp
         #todo : add input headers and source when class are implement
 )
 
