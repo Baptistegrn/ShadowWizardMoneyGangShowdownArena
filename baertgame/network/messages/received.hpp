@@ -9,4 +9,4 @@ struct Received
     Address from;
     AnyMessage message;
 };
-}
+} // namespace baert

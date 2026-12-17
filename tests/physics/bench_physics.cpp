@@ -23,7 +23,7 @@ constexpr int NbSpells = 16;
 
 struct Mover
 {
-    Hitbox* hb;
+    Hitbox *hb;
     float x, y;   // position actuelle
     float dx, dy; // deplacement sur un tick
 };
@@ -34,10 +34,10 @@ struct World
     std::deque<Hitbox> hitboxes; // les pointeurs restent valides
     std::vector<Mover> movers;
 
-    Hitbox* Add(const Hitbox& h, Layer layer)
+    Hitbox *Add(const Hitbox &h, Layer layer)
     {
         hitboxes.push_back(h);
-        Hitbox* hb = &hitboxes.back();
+        Hitbox *hb = &hitboxes.back();
         hb->layer = layer;
         chunk.UpdateCells(hb);
         return hb;
@@ -60,7 +60,8 @@ struct World
             {
                 const bool border = x == 0 || y == 0 || x == MapSize - 2 || y == MapSize - 2;
                 const int roll = percent(rng);
-                if (!border && roll >= 35) continue;
+                if (!border && roll >= 35)
+                    continue;
 
                 const Layer layer = (border || roll < 20) ? Layer::Walls : Layer::Void;
                 Add(Hitbox::CreateRect(float2(x + 0.5f, y + 0.5f), float2(0.49f, 0.49f)), layer);
@@ -70,12 +71,11 @@ struct World
         for (int i = 0; i < NbPlayers + NbSpells; i++)
         {
             const bool player = i < NbPlayers;
-            auto& dist = crowded ? packed : spread;
+            auto &dist = crowded ? packed : spread;
             const float x = dist(rng);
             const float y = dist(rng);
             const float radius = player ? 0.45f : 0.3f;
-            Hitbox* hb = Add(Hitbox::CreateCircle(float2(x, y), radius),
-                             player ? Layer::Players : Layer::Spells);
+            Hitbox *hb = Add(Hitbox::CreateCircle(float2(x, y), radius), player ? Layer::Players : Layer::Spells);
             movers.push_back({hb, x, y, speed(rng), speed(rng)});
         }
     }
@@ -84,7 +84,7 @@ struct World
     std::size_t Tick()
     {
         std::size_t total = 0;
-        for (const Mover& m : movers)
+        for (const Mover &m : movers)
         {
             total += chunk.FutureCollisions(m.hb, float2(m.x + m.dx, m.y + m.dy)).size();
             chunk.UpdateCells(m.hb);
@@ -93,7 +93,7 @@ struct World
     }
 };
 
-void Measure(World& world)
+void Measure(World &world)
 {
     using Clock = std::chrono::steady_clock;
     constexpr int NbTicks = 10000;
@@ -110,20 +110,20 @@ void Measure(World& world)
     }
 
     std::sort(times.begin(), times.end());
-    WARN("collisions par tick : " << collisions / NbTicks
-         << " | mediane : " << times[NbTicks / 2] << " us"
-         << " | 99e centile : " << times[NbTicks * 99 / 100] << " us"
-         << " | max : " << times.back() << " us");
+    WARN("collisions par tick : " << collisions / NbTicks << " | mediane : " << times[NbTicks / 2] << " us"
+                                  << " | 99e centile : " << times[NbTicks * 99 / 100] << " us"
+                                  << " | max : " << times.back() << " us");
 }
 
 // Verifie que la grille ne grossit pas d'un tick a l'autre
-std::size_t GridEntries(const World& world)
+std::size_t GridEntries(const World &world)
 {
     std::size_t n = 0;
-    for (const auto& cell : world.chunk.data) n += cell.size();
+    for (const auto &cell : world.chunk.data)
+        n += cell.size();
     return n;
 }
-}
+} // namespace
 
 TEST_CASE("Tick physique - map normale", "[benchmark][physics]")
 {
@@ -133,7 +133,10 @@ TEST_CASE("Tick physique - map normale", "[benchmark][physics]")
     REQUIRE(GridEntries(world) == before);
 
     Measure(world);
-    BENCHMARK("tick normal") { return world.Tick(); };
+    BENCHMARK("tick normal")
+    {
+        return world.Tick();
+    };
 }
 
 TEST_CASE("Tick physique - pire cas", "[benchmark][physics]")
@@ -144,5 +147,8 @@ TEST_CASE("Tick physique - pire cas", "[benchmark][physics]")
     REQUIRE(GridEntries(world) == before);
 
     Measure(world);
-    BENCHMARK("tick pire cas") { return world.Tick(); };
+    BENCHMARK("tick pire cas")
+    {
+        return world.Tick();
+    };
 }
