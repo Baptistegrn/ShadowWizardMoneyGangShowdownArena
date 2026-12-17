@@ -24,7 +24,8 @@ std::string ToLower(std::string_view str)
 }
 } // namespace
 
-AssetManager::AssetManager(Renderer &renderer) : renderer(renderer)
+AssetManager::AssetManager(Renderer &renderer, AudioRenderer &audio_renderer)
+    : renderer(renderer), audio_renderer(audio_renderer)
 {
 }
 
@@ -66,7 +67,6 @@ std::expected<int32, AssetError> AssetManager::LoadFolder(const fs::path &folder
         return std::unexpected(AssetError::NotADirectory);
     }
 
-    // can open directory in protected
     constexpr auto options = fs::directory_options::skip_permission_denied;
 
     fs::recursive_directory_iterator it(folder, options, ec);
@@ -89,14 +89,20 @@ std::expected<int32, AssetError> AssetManager::LoadFolder(const fs::path &folder
 
         const fs::directory_entry &entry = *it;
         if (!entry.is_regular_file(ec))
+        {
+            if (ec)
+            {
+                LOG_WARNING(assets_logger, "Failed to inspect {}: {}", entry.path().string(), ec.message());
+                ec.clear();
+            }
             continue;
+        }
 
         if (IsImage(entry))
         {
             auto tex_result = Texture::Create(renderer, entry.path());
             if (!tex_result)
             {
-                // Skip invalid image and keep loading the rest of the folder
                 LOG_WARNING(assets_logger, "Failed to load texture {}", entry.path().string());
                 continue;
             }
@@ -113,7 +119,22 @@ std::expected<int32, AssetError> AssetManager::LoadFolder(const fs::path &folder
         }
         else if (IsSound(entry))
         {
-            // todo: Implement sound loading
+            auto sound_result = Audio::Create(audio_renderer, entry.path());
+            if (!sound_result)
+            {
+                LOG_WARNING(assets_logger, "Failed to load sound {}", entry.path().string());
+                continue;
+            }
+
+            std::string key = entry.path().stem().string();
+            auto [map_it, inserted] = sounds.insert_or_assign(std::move(key), std::move(*sound_result));
+            if (!inserted)
+            {
+                LOG_WARNING(assets_logger, "Duplicate sound key {}, overwritten by {}", map_it->first,
+                            entry.path().string());
+            }
+
+            ++loaded_count;
         }
     }
 
@@ -122,7 +143,7 @@ std::expected<int32, AssetError> AssetManager::LoadFolder(const fs::path &folder
 
 std::expected<Texture *, AssetError> AssetManager::GetTexture(std::string_view name)
 {
-    auto it = textures.find(boost::unordered_flat_map<string, Texture>::key_type(name));
+    auto it = textures.find(name);
     if (it == textures.end())
     {
         LOG_WARNING(assets_logger, "Texture {} not found in AssetManager", name);
@@ -133,11 +154,33 @@ std::expected<Texture *, AssetError> AssetManager::GetTexture(std::string_view n
 
 std::expected<const Texture *, AssetError> AssetManager::GetTexture(std::string_view name) const
 {
-    auto it = textures.find(boost::unordered_flat_map<string, Texture>::key_type(name));
+    auto it = textures.find(name);
     if (it == textures.end())
     {
         LOG_WARNING(assets_logger, "Texture {} not found in AssetManager", name);
         return std::unexpected(AssetError::TextureNotFound);
+    }
+    return &it->second;
+}
+
+std::expected<Audio *, AssetError> AssetManager::GetSound(std::string_view name)
+{
+    auto it = sounds.find(name);
+    if (it == sounds.end())
+    {
+        LOG_WARNING(assets_logger, "Sound {} not found in AssetManager", name);
+        return std::unexpected(AssetError::SoundNotFound);
+    }
+    return &it->second;
+}
+
+std::expected<const Audio *, AssetError> AssetManager::GetSound(std::string_view name) const
+{
+    auto it = sounds.find(name);
+    if (it == sounds.end())
+    {
+        LOG_WARNING(assets_logger, "Sound {} not found in AssetManager", name);
+        return std::unexpected(AssetError::SoundNotFound);
     }
     return &it->second;
 }
