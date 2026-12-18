@@ -14,6 +14,7 @@ add_executable(tests
         main.cpp
         network/connection_tests.cpp
         network/serialize_tests.cpp
+        gameplay/entity_replication_tests.cpp
         physics/test_hitbox.cpp
 )
 

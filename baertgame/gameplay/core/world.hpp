@@ -31,6 +31,9 @@ class World
 
     Entity* Create();
     Entity* GetOrCreateByNetId(uint32 id);
+    void WriteSnapshot(Writer& writer);
+    void ApplySnapshot(Reader& reader, const ReplicationRegistry& registry);
+
 private:
     void WriteSnapshotBody(Writer& writer);
     void ApplySnapshotBody(Reader& reader, const ReplicationRegistry& registry);

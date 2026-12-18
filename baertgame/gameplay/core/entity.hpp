@@ -21,9 +21,11 @@ class Entity
 {
     boost::unordered_flat_map<type_index, unique_ptr<Component>> components; // no map for replicated types so cache behaviour is better
     bool replicates = false;
+    bool begun = false;
+    bool ended = false;
 public:
     uint32 net_id = 0;
-    NetRole role;
+    NetRole role = NetRole::Authority;
 
     template <class T> T *Get();
     IReplicatedComponent* FindReplicated(uint32 id);
@@ -52,31 +54,32 @@ template <class T, class... Args> T *Entity::Emplace(Args &&...args)
 {
     static_assert(is_base_of_v<Component, T>, "T must be a component");
 
-    if constexpr (is_base_of_v<IReplicatedComponent, T>)
-        replicates = true;
-
-    if (components.contains(typeid(T)))
-    {
-        LOG_ERROR(gameplay_logger, "Tried to emplace a {} component to an entity which already had one", typeid(T).name());
-        return nullptr;
-    }
-
-    components[typeid(T)] = make_unique<T>(forward<Args>(args)...);
-    components[typeid(T)]->owner = this;
-    components[typeid(T)]->BeginPlay();
-
-    return components.find(typeid(T))->second.get();
+    return Add(make_unique<T>(forward<Args>(args)...));
 }
 template <class T> T *Entity::Add(unique_ptr<T> &&component)
 {
-    if constexpr (is_base_of_v<IReplicatedComponent, T>)
-        replicates = true;
-    if (components.contains(typeid(T)))
+    static_assert(is_base_of_v<Component, T>, "T must be a component");
+    if (!component)
+        return nullptr;
+    if (ended)
+        return nullptr;
+
+    auto *result = component.get();
+    const auto type = type_index(typeid(*component));
+    if (components.contains(type))
     {
-        LOG_ERROR(gameplay_logger, "Tried to add a {} component to an entity which already had one", typeid(T).name());
+        LOG_ERROR(gameplay_logger, "Tried to add a {} component to an entity which already had one", typeid(*component).name());
         return nullptr;
     }
-    components[typeid(T)] = std::move(component);
+
+    component->owner = this;
+    if (dynamic_cast<IReplicatedComponent *>(result))
+        replicates = true;
+
+    components.emplace(type, std::move(component));
+    if (begun)
+        result->BeginPlay();
+    return result;
 }
 template <class T, class Fn> void Entity::ForEach(Fn &&fn)
 {
