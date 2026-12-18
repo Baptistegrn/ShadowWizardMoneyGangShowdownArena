@@ -10,6 +10,7 @@ ClientSession::ClientSession(ITransport &transport, Address server, World &world
 {
 }
 
+//todo : take a float2
 void ClientSession::Tick(double now, float move_x, float move_y)
 {
     auto packet = Packet();

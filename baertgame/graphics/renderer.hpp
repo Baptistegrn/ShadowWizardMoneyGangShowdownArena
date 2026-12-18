@@ -34,7 +34,7 @@ class Renderer
     void DrawRegion(std::string_view name, float4 src, float4 dst) const;
 
     AssetManager &GetAssetManager();
-    const AssetManager &GetAssetManager() const;
-    SDL_Renderer *GetRenderer() const;
+    [[nodiscard]] const AssetManager &GetAssetManager() const;
+    [[nodiscard]] SDL_Renderer *GetRenderer() const;
 };
 } // namespace baert

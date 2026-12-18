@@ -1,4 +1,4 @@
-#include "baertgame/dev/engine_loggers.hpp"
+ #include "baertgame/dev/engine_loggers.hpp"
 #include "baertgame/gameplay/components/transform.hpp"
 #include "baertgame/gameplay/core/world.hpp"
 #include "baertgame/graphics/renderer.hpp"
@@ -19,6 +19,7 @@ namespace
 constexpr uint16 kDefaultPort = 7777;
 constexpr int kWindowWidth = 800;
 constexpr int kWindowHeight = 600;
+constexpr float kSquareSize = 24.0f;
 
 uint16 ParsePort(const char *text)
 {
@@ -32,7 +33,6 @@ uint16 ParsePort(const char *text)
 int main(int argc, char **argv)
 {
     InitEngineLoggers(quill::LogLevel::Debug, LogDestination::Console);
-
     try
     {
         const auto mode = argc > 1 ? std::string(argv[1]) : "--host";
@@ -93,12 +93,29 @@ int main(int argc, char **argv)
             input.Clean();
             window.PollEvents(input);
             const auto now = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-            const auto move_x = float(input.GetAction("move_right")) - float(input.GetAction("move_left"));
-            const auto move_y = float(input.GetAction("move_down")) - float(input.GetAction("move_up"));
+
+            // Position du joueur (centre du carré) lue depuis le monde client
+            hlslpp::float2 playerPos(0.0f, 0.0f);
+            clientWorld.ForEachEntity([&playerPos](Entity &entity) {
+                if (auto *transform = entity.Get<Transform>())
+                {
+                    playerPos = hlslpp::float2(transform->position.x + kSquareSize * 0.5f,
+                                               transform->position.y + kSquareSize * 0.5f);
+                }
+            });
+            input.UpdateMouseAxis(playerPos);
+
+            float moveX = 0.0f;
+            float moveY = 0.0f;
+            if (input.GetAction("move_right")) moveX += 1.0f;
+            if (input.GetAction("move_left"))  moveX -= 1.0f;
+            if (input.GetAction("move_down"))  moveY += 1.0f;
+            if (input.GetAction("move_up"))    moveY -= 1.0f;
+            const hlslpp::float2 move(moveX, moveY);
 
             if (server)
                 server->Tick(now);
-            client.Tick(now, move_x, move_y);
+            client.Tick(now, moveX,moveY);
 
             auto *sdlRenderer = renderer.GetRenderer();
             SDL_SetRenderDrawColor(sdlRenderer, 22, 24, 31, 255);
@@ -109,7 +126,7 @@ int main(int argc, char **argv)
                     return;
 
                 SDL_SetRenderDrawColor(sdlRenderer, 245, 180, 55, 255);
-                auto square = SDL_FRect{transform->position.x, transform->position.y, 24.0f, 24.0f};
+                auto square = SDL_FRect{transform->position.x, transform->position.y, kSquareSize, kSquareSize};
                 SDL_RenderFillRect(sdlRenderer, &square);
             });
             renderer.Present();

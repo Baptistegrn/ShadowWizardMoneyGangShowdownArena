@@ -337,19 +337,19 @@ void Input::SetAction()
     Bindings move_right;
     move_right.keys = {Keys::D, Keys::Right};
     move_right.pad_buttons = {PadButton::DPadRight};
-    move_right.axis = {Axis::LeftStickRight};
+    move_right.axis = {Axis::LeftStickRight, Axis::MouseClickRight};
     actions["move_right"] = move_right;
 
     Bindings move_up;
     move_up.keys = {Keys::W, Keys::Up};
     move_up.pad_buttons = {PadButton::DPadUp};
-    move_up.axis = {Axis::LeftStickUp};
+    move_up.axis = {Axis::LeftStickUp, Axis::MouseClickUp};
     actions["move_up"] = move_up;
 
     Bindings move_down;
     move_down.keys = {Keys::S, Keys::Down};
     move_down.pad_buttons = {PadButton::DPadDown};
-    move_down.axis = {Axis::LeftStickDown};
+    move_down.axis = {Axis::LeftStickDown,Axis::MouseClickDown};
     actions["move_down"] = move_down;
 
     // exemple how to use move_left :
