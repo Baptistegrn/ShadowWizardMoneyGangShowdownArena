@@ -20,7 +20,7 @@ TODO mettre vraie apparence
 - Attaque a distance: Injection fentanyl avec fusil injection
 - Compétence: Recharger mana avec meth
 - Compétence forte: DDOS, faire lag l'autre joueur
-## George Droyd (paladin robot)
+## Fent Droyd (paladin robot)
 L'homme en personne
 ![img.png](.github/droyd.png)
 - Beaucoup de PV, se deplace moyennement vite, beaucoup de corps a corps

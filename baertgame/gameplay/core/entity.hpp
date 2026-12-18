@@ -5,8 +5,6 @@
 #include "baertgame/gameplay/network/i_replicated_component.hpp"
 #include "boost/container/detail/block_list.hpp"
 
-#include <sys/syslog.h>
-
 namespace baert
 {
 
