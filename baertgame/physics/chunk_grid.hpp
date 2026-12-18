@@ -20,7 +20,6 @@ struct ChunkGrid
     const vector<Hitbox *> &GetData(int32 x, int32 y) const;
 
     void AddData(int32 x, int32 y, Hitbox *to_add);
-
     void RemoveData(Hitbox *hb);
     void UpdateCells(Hitbox *hb);
     vector<Hitbox *> FutureCollisions(Hitbox *hb, float2 future_position);

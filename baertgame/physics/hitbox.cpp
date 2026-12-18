@@ -15,6 +15,18 @@ bool Hitbox::CircleRect(float2 circleCenter, float radius, float2 rectCenter, fl
     return all(dot(v, v) <= float1(radius * radius));
 }
 
+float2 Hitbox::GetPosition()
+{
+    return position;
+}
+float2 Hitbox::center() const
+{
+    return position + offsets;
+}
+Hitbox *Hitbox::CollideWith(Hitbox *other, CollisionMatrix *matrix) const
+{
+    return CollideAt(position, other, matrix);
+}
 Hitbox *Hitbox::CollideAt(const float2 &pos, Hitbox *other, CollisionMatrix *matrix) const
 {
     if (!matrix->interact_with(layer, other->layer))
@@ -82,6 +94,10 @@ std::vector<int2> Hitbox::FutureCells(const float2 &future_position) const
         }
     }
     return new_cells;
+}
+void Hitbox::UpdateCells(vector<int2> future_cells)
+{
+    cells = future_cells;
 }
 
 Hitbox Hitbox::CreateRect(float2 pos, float2 half_size)

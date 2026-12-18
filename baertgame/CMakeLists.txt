@@ -66,6 +66,8 @@ add_library(BaertGame STATIC
         gameplay/components/transform.hpp
         gameplay/network/replication_registry.cpp
         gameplay/network/replication_registry.hpp
+        physics/rigid_body.cpp
+        physics/rigid_body.hpp
         #todo : add input headers and source when class are implement
 )
 
