@@ -9,6 +9,11 @@ void ServerRouter::Dispatch(uint32 sender, span<const uint8> body)
     auto reader = Reader(body);
     auto type = uint32(0);
     Serialize(reader, type);
+    if (!reader.ok)
+    {
+        QUILL_LOG_WARNING(network_logger, "Received a malformed RPC header from network id {}", sender);
+        return;
+    }
 
     auto it = handlers.find(type);
     if (it == handlers.end())

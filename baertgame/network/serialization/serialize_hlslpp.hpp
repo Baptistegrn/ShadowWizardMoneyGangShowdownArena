@@ -12,8 +12,8 @@ template <> struct Serializer<float2>
 {
     template <Stream S> static void Apply(S &s, float2 &v)
     {
-        auto x = v.x;
-        auto y = v.y;
+        float x = v.x;
+        float y = v.y;
         s.f32(x);
         s.f32(y);
         if constexpr (!S::kWriting)

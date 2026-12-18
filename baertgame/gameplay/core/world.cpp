@@ -39,37 +39,54 @@ Entity *World::GetOrCreateByNetId(uint32 id)
 
     return result;
 }
-void World::WriteSnapshot(Writer &writer)
+bool World::WriteSnapshot(Writer &writer)
 {
-    WriteSnapshotBody(writer);
+    auto snapshot = Writer();
+    if (!WriteSnapshotBody(snapshot))
+        return false;
+
+    writer.buf.insert(writer.buf.end(), snapshot.buf.begin(), snapshot.buf.end());
+    return true;
 }
 void World::ApplySnapshot(Reader &reader, const ReplicationRegistry &registry)
 {
     ApplySnapshotBody(reader, registry);
 }
-void World::WriteSnapshotBody(Writer &writer)
+bool World::WriteSnapshotBody(Writer &writer)
 {
-    auto count = uint32(0);
+    auto count = uintsize(0);
     for (const auto & entity : entities)
         if (entity->Replicates())
             count++;
-    Serialize(writer, count);
+    if (count > UINT32_MAX)
+        return false;
+    auto entityCount = uint32(count);
+    Serialize(writer, entityCount);
 
     for (const auto& e : entities)
     {
         if (e->Replicates())
         {
             auto id = e->net_id;
-            auto n = uint8(0);
-            e->ForEach<IReplicatedComponent>([&n](const auto& r) {
-                n++;
+            auto componentCount = uintsize(0);
+            e->ForEach<IReplicatedComponent>([&componentCount](const auto& r) {
+                componentCount++;
             });
+            if (componentCount > UINT8_MAX)
+                return false;
+            auto n = uint8(componentCount);
             Serialize(writer, id);
             Serialize(writer, n);
 
+            auto componentsValid = true;
             e->ForEach<IReplicatedComponent>([&](const IReplicatedComponent& r) {
                 auto scratch = Writer();
                 r.WriteState(scratch);
+                if (scratch.buf.size() > UINT16_MAX)
+                {
+                    componentsValid = false;
+                    return;
+                }
 
                 auto type = r.NetTypeId();
                 auto len = uint16(scratch.buf.size());
@@ -77,8 +94,11 @@ void World::WriteSnapshotBody(Writer &writer)
                 Serialize(writer, len);
                 writer.buf.append_range(scratch.buf);
             });
+            if (!componentsValid)
+                return false;
         }
     }
+    return true;
 }
 void World::ApplySnapshotBody(Reader &reader, const ReplicationRegistry &registry)
 {

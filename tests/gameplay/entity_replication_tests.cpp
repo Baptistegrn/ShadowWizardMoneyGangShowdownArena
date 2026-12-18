@@ -1,6 +1,7 @@
 #include "catch2/catch_test_macros.hpp"
 #include "baertgame/gameplay/core/entity.hpp"
 #include "baertgame/gameplay/core/world.hpp"
+#include "baertgame/gameplay/components/transform.hpp"
 #include "baertgame/gameplay/network/replicated_component.hpp"
 #include "baertgame/network/serialization/serialize.hpp"
 
@@ -250,4 +251,31 @@ TEST_CASE("World Create does not reuse an existing network id", "[gameplay][repl
     REQUIRE(proxy->net_id == 1);
     REQUIRE(authority->net_id != proxy->net_id);
     REQUIRE(authority->role == NetRole::Authority);
+}
+
+TEST_CASE("World snapshots round-trip Transform state", "[gameplay][replication]")
+{
+    auto source = World(1);
+    auto *entity = source.Create();
+    auto *transform = entity->Emplace<Transform>();
+    REQUIRE(transform != nullptr);
+    transform->position = {12.5f, -8.0f};
+    transform->rotation = 1.25f;
+
+    auto writer = Writer();
+    source.WriteSnapshot(writer);
+
+    auto destination = World(2);
+    auto registry = ReplicationRegistry();
+    registry.Register<Transform>();
+    auto reader = Reader{.data = writer.buf};
+    destination.ApplySnapshot(reader, registry);
+
+    REQUIRE(reader.ok);
+    auto *proxy = destination.GetOrCreateByNetId(entity->net_id);
+    auto *replicatedTransform = proxy->Get<Transform>();
+    REQUIRE(replicatedTransform != nullptr);
+    CHECK(replicatedTransform->position.x == 12.5f);
+    CHECK(replicatedTransform->position.y == -8.0f);
+    CHECK(replicatedTransform->rotation == 1.25f);
 }

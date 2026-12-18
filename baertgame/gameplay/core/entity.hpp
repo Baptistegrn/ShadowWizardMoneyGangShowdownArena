@@ -83,7 +83,7 @@ template <class T> T *Entity::Add(unique_ptr<T> &&component)
 }
 template <class T, class Fn> void Entity::ForEach(Fn &&fn)
 {
-    for (auto& [_, component] : components)
+    for (auto &component : components | views::values)
         if (auto p = dynamic_cast<T *>(component.get()))
             fn(*p);
 }

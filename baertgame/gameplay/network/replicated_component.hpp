@@ -15,7 +15,8 @@ template <typename Derived> uint32 Replicated<Derived>::NetTypeId() const
 }
 template <typename Derived> void Replicated<Derived>::WriteState(Writer &writer) const
 {
-    static_cast<Derived *>(this)->Fields(writer);
+    auto copy = static_cast<const Derived &>(*this);
+    copy.Fields(writer);
 }
 template <typename Derived> void Replicated<Derived>::ReadState(Reader &reader)
 {

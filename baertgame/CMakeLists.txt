@@ -59,6 +59,8 @@ add_library(BaertGame STATIC
         network/server/channel.hpp
         network/server/server_router.cpp
         network/server/server_router.hpp
+        network/client/client_session.cpp
+        network/client/client_session.hpp
         gameplay/core/component_registry.cpp
         gameplay/core/component_registry.hpp
         utils/hashing/fnv1a.hpp
@@ -66,6 +68,8 @@ add_library(BaertGame STATIC
         gameplay/components/transform.hpp
         gameplay/network/replication_registry.cpp
         gameplay/network/replication_registry.hpp
+        graphics/assets_manager.cpp
+        graphics/assets_manager.hpp
         #todo : add input headers and source when class are implement
 )
 
@@ -104,19 +108,6 @@ if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
 else ()
     set(DATACHANNEL_TLS_OPT "USE_MBEDTLS OFF")
 endif ()
-
-CPMAddPackage(
-        NAME libdatachannel
-        GITHUB_REPOSITORY paullouisageneau/libdatachannel
-        GIT_TAG v0.25.0
-        GIT_SHALLOW TRUE
-        GIT_PROGRESS TRUE
-        OPTIONS
-        "NO_TESTS ON"
-        "NO_EXAMPLES ON"
-        "NO_MEDIA ON"
-        "${DATACHANNEL_TLS_OPT}"
-)
 
 CPMAddPackage(
         NAME hlslpp

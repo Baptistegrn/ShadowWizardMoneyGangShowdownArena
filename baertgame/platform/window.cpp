@@ -1,6 +1,7 @@
 
 #include "window.hpp"
 
+#include "baertgame/input/i_input.hpp"
 #include "baertgame/utils/sdl/sdl_exception.hpp"
 
 namespace baert
@@ -23,7 +24,7 @@ Window::~Window()
     SDL_Quit();
 }
 
-void Window::PollEvents()
+void Window::PollEvents(Input &input)
 {
     SDL_Event e;
     while (SDL_PollEvent(&e))
@@ -32,6 +33,7 @@ void Window::PollEvents()
             open = false;
         if (e.type == SDL_EVENT_KEY_DOWN && e.key.key == SDLK_ESCAPE)
             open = false;
+        input.ProcessEvent(e);
     }
 }
 

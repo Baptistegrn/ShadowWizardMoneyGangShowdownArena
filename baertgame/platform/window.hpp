@@ -5,6 +5,7 @@
 
 namespace baert
 {
+class Input;
 
 class Window
 {
@@ -16,7 +17,7 @@ class Window
     Window(const Window &) = delete;
     Window &operator=(const Window &) = delete;
 
-    void PollEvents();
+    void PollEvents(Input &input);
     SDL_Window *GetWindow() const;
 
     bool IsOpen() const;

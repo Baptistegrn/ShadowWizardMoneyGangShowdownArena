@@ -9,6 +9,8 @@ enum class Channel : uint8
     Rpc,
     Spawn,
     Snapshot,
+    Join,
+    Move,
 };
 
 } // namespace baert

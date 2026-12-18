@@ -9,8 +9,8 @@ struct Transform : Replicated<Transform>
 {
     BAERT_NET_TYPE("Transform");
 
-    float2 position;
-    float rotation;
+    float2 position = {0.0f, 0.0f};
+    float rotation = 0.0f;
 
     template <class S>
     void Fields(S& s)

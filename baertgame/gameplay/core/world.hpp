@@ -31,13 +31,21 @@ class World
 
     Entity* Create();
     Entity* GetOrCreateByNetId(uint32 id);
-    void WriteSnapshot(Writer& writer);
+    bool WriteSnapshot(Writer& writer);
     void ApplySnapshot(Reader& reader, const ReplicationRegistry& registry);
 
+    template <typename Fn> void ForEachEntity(Fn&& fn);
+
 private:
-    void WriteSnapshotBody(Writer& writer);
+    bool WriteSnapshotBody(Writer& writer);
     void ApplySnapshotBody(Reader& reader, const ReplicationRegistry& registry);
     void DeleteEntitiesNotIn(const boost::unordered_flat_set<uint32>& id_set);
 };
+
+template <typename Fn> void World::ForEachEntity(Fn &&fn)
+{
+    for (auto &entity : entities)
+        fn(*entity);
+}
 
 } // namespace baert
